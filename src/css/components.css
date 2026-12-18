@@ -1,0 +1,332 @@
+/* ==========================================================================
+   Camada de Componentes — Cards, Botões, Tags, Mapa SVG, Tabs e Facade
+   Sem uso de !important; todos os contrastes >= 4.5:1 (AA) / >= 3:1 (foco).
+   ========================================================================== */
+
+@layer components {
+  /* Cards com contorno escuro e sombra sólida estilo gravura */
+  .card-gravura {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-gravura-ink);
+  }
+
+  .card-gravura-cream {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-gravura);
+  }
+
+  .card-gravura-sand {
+    background-color: var(--color-cream-dark);
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-gravura-ink);
+  }
+
+  /* Botões reutilizáveis */
+  .btn-gravura {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-control);
+    border: 2px solid var(--color-ink);
+    box-shadow: var(--shadow-gravura-ink);
+    font-family: var(--font-nav);
+    font-weight: 800;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .btn-gravura-primary {
+    background-color: var(--color-forest);
+    color: var(--color-cream);
+  }
+
+  .btn-gravura-primary:hover {
+    background-color: var(--color-ochre);
+    color: var(--color-ink);
+  }
+
+  .btn-gravura-cream {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  .btn-gravura-cream:hover {
+    background-color: var(--color-ochre);
+    color: var(--color-ink);
+  }
+
+  /* Tags / badges temáticos com contraste AA garantido */
+  .tag-gravura {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    border: 2px solid var(--color-ink);
+    font-family: var(--font-nav);
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .tag-terracotta {
+    background-color: var(--color-terracotta);
+    color: var(--color-ink);
+  }
+
+  .tag-ochre {
+    background-color: var(--color-ochre);
+    color: var(--color-ink);
+  }
+
+  .tag-lime {
+    background-color: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  .tag-forest {
+    background-color: var(--color-forest);
+    color: var(--color-cream);
+  }
+
+  .tag-coral-ui {
+    background-color: var(--color-coral-ui);
+    color: var(--color-cream);
+  }
+
+  /* Superfícies temáticas dos 7 municípios via atributo data-tema-cor (sem style="..." inline para CSP estrita) */
+  .municipio-surface {
+    background-color: var(--color-forest);
+    color: var(--color-cream);
+  }
+
+  .municipio-surface[data-tema-cor='#1D3494'] {
+    background-color: var(--color-cobalt);
+    color: var(--color-cream);
+  }
+
+  .municipio-surface[data-tema-cor='#59162B'] {
+    background-color: var(--color-wine);
+    color: var(--color-cream);
+  }
+
+  .municipio-surface[data-tema-cor='#C81E1D'] {
+    background-color: var(--color-coral-ui);
+    color: var(--color-cream);
+  }
+
+  .municipio-surface[data-tema-cor='#E62E2D'] {
+    background-color: var(--color-coral);
+    color: var(--color-cream);
+  }
+
+  .municipio-surface[data-tema-cor='#F25C05'] {
+    background-color: var(--color-terracotta);
+    color: var(--color-ink);
+  }
+
+  .municipio-surface[data-tema-cor='#B8D935'] {
+    background-color: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  .municipio-surface[data-tema-cor='#F7C318'] {
+    background-color: var(--color-ochre);
+    color: var(--color-ink);
+  }
+
+  .municipio-surface[data-tema-cor='#1B5E3A'] {
+    background-color: var(--color-forest-map);
+    color: var(--color-cream);
+  }
+
+  /* Links acessíveis sobre superfícies creme/areia (9.54:1 normal -> 14.56:1 hover) */
+  .link-territorio {
+    color: var(--color-cobalt);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--transition-fast);
+  }
+
+  .link-territorio:hover {
+    color: var(--color-ink);
+  }
+
+  /* Item da lista dos 7 municípios (contraste alto em repouso e destaque) */
+  .item-lista-cidade {
+    background-color: var(--color-cream-item);
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+    transition:
+      background-color var(--transition-base),
+      color var(--transition-base),
+      transform var(--transition-base),
+      box-shadow var(--transition-base);
+  }
+
+  .item-lista-cidade .item-vocacao {
+    color: var(--color-forest);
+  }
+
+  .item-lista-cidade:hover,
+  .item-lista-cidade:focus-visible,
+  .item-lista-cidade.is-highlighted {
+    background-color: var(--color-forest);
+    color: var(--color-cream);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-gravura-terracotta);
+  }
+
+  .item-lista-cidade:hover .item-vocacao,
+  .item-lista-cidade:focus-visible .item-vocacao,
+  .item-lista-cidade.is-highlighted .item-vocacao {
+    color: var(--color-cream-dark);
+  }
+
+  /* ========================================================================
+     Mapa Vetorial Interativo (SVG)
+     ======================================================================== */
+  .municipio-group {
+    cursor: pointer;
+    outline: none;
+    transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .municipio-path {
+    stroke: var(--color-ink);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+    transition:
+      filter var(--transition-base),
+      stroke var(--transition-base),
+      stroke-width var(--transition-base),
+      opacity var(--transition-base);
+  }
+
+  .municipio-group:hover,
+  .municipio-group.is-active,
+  .municipio-group:focus-visible {
+    transform: translateY(-4px) scale(1.015);
+  }
+
+  /* Foco e destaque em municípios escuros: traço creme (>= 3.93:1) */
+  .municipio-group:hover .municipio-path,
+  .municipio-group.is-active .municipio-path,
+  .municipio-group:focus-visible .municipio-path {
+    filter: brightness(1.08) drop-shadow(0px 7px 0px rgba(17, 36, 27, 0.85));
+    stroke: var(--color-cream);
+    stroke-width: 3.6;
+  }
+
+  /* Foco e destaque em municípios claros (Ocre, Lima, Terracota): traço escuro (>= 4.88:1) */
+  .municipio-group[data-foco-escuro='true']:hover .municipio-path,
+  .municipio-group[data-foco-escuro='true'].is-active .municipio-path,
+  .municipio-group[data-foco-escuro='true']:focus-visible .municipio-path {
+    stroke: var(--color-ink);
+    stroke-width: 4.2;
+    filter: brightness(1.04) drop-shadow(0px 7px 0px rgba(17, 36, 27, 0.95));
+  }
+
+  .mapa-em-foco .municipio-group:not(.is-active):not(:hover):not(:focus-visible) .municipio-path {
+    opacity: 0.7;
+  }
+
+  .marcador-circulo {
+    fill: var(--color-cream);
+    stroke: var(--color-ink);
+    stroke-width: 2.2;
+    pointer-events: none;
+    transition:
+      transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      fill var(--transition-fast);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .marcador-pulso {
+    fill: none;
+    stroke: var(--color-ochre);
+    stroke-width: 3;
+    opacity: 0;
+    pointer-events: none;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .municipio-group[data-foco-escuro='true'] .marcador-pulso {
+    stroke: var(--color-ink);
+  }
+
+  .municipio-group:hover .marcador-circulo,
+  .municipio-group.is-active .marcador-circulo,
+  .municipio-group:focus-visible .marcador-circulo {
+    transform: scale(1.22);
+    fill: var(--color-ochre);
+  }
+
+  .municipio-group.is-active .marcador-pulso {
+    animation: pinPulse 1.5s ease-out infinite;
+  }
+
+  @keyframes pinPulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(1.95);
+      opacity: 0;
+    }
+  }
+
+  .marcador-texto {
+    font-family: var(--font-display);
+    font-size: 14.5px;
+    font-weight: 800;
+    fill: var(--color-ink);
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+
+  /* Tooltip acessível (dispara em hover de mouse E foco de teclado) */
+  .map-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 60;
+    transform: translate(-50%, -135%);
+    transition:
+      opacity 140ms ease,
+      transform 140ms ease;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .map-tooltip.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -125%);
+  }
+
+  /* Em dispositivos puramente touch sem foco de teclado, oculta tooltip flutuante */
+  @media (hover: none) and (pointer: coarse) {
+    .map-tooltip:not(.is-keyboard-focus) {
+      display: none;
+    }
+  }
+}

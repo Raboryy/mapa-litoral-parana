@@ -1,0 +1,104 @@
+{
+  "slug": "matinhos",
+  "historia": {
+    "resumo": "Originalmente habitada por pescadores artesanais e famílias europeias que se estabeleceram no século XIX, Matinhos ganhou impulso a partir da década de 1920 com a chegada dos primeiros veranistas a Caiobá. Emancipou-se de Paranaguá em 1967, tornando-se referência em urbanismo costeiro e esportes de praia.",
+    "marcos": [
+      {
+        "ano": "1927",
+        "titulo": "Primeiras Residências de Veraneio",
+        "desc": "Desenvolvimento urbanístico de Caiobá atraído pelas praias Mansa e Brava."
+      },
+      {
+        "ano": "1967",
+        "titulo": "Emancipação Política",
+        "desc": "Elevação de Matinhos à categoria de município autônomo do Litoral."
+      },
+      {
+        "ano": "2022–2024",
+        "titulo": "Revitalização da Orla",
+        "desc": "Alargamento da faixa de areia, ciclovias e novos calçadões à beira-mar."
+      }
+    ]
+  },
+  "gastronomia": {
+    "pratos": [
+      {
+        "prato": "Camarão na Moranga & Petiscos de Praia",
+        "onde": "Orla de Caiobá",
+        "desc": "Porções generosas servidas nos quiosques e restaurantes frente ao mar."
+      },
+      {
+        "prato": "Peixe Grelhado na Telha",
+        "onde": "Balneário Flamingo e Centro",
+        "desc": "Filé de linguado ou robalo com molho de alcaparras e acompanhamentos caiçaras."
+      },
+      {
+        "prato": "Sorvetes Artesanais e Açaí Pós-Praia",
+        "onde": "Av. Atlântica — Caiobá",
+        "desc": "Parada clássica no fim de tarde após o pôr do sol na Praia Mansa."
+      }
+    ],
+    "diretorio": []
+  },
+  "roteiros": {
+    "atracoes": [
+      {
+        "titulo": "Praia Mansa & Praia Brava de Caiobá",
+        "tipo": "Praias",
+        "desc": "Águas calmas e rasas na enseada da Praia Mansa e ondas constantes na Praia Brava."
+      },
+      {
+        "titulo": "Trilha do Morro do Boi",
+        "tipo": "Ecoturismo",
+        "desc": "Caminhada de nível leve/moderado com mirante natural sobre o encontro da baía com o oceano."
+      },
+      {
+        "titulo": "Pico de Matinhos",
+        "tipo": "Esporte",
+        "desc": "Point tradicional do surfe brasileiro, palco de campeonatos nacionais e internacionais."
+      }
+    ],
+    "eventos": []
+  },
+  "guias": {
+    "secoes": [
+      {
+        "badge": "Guias & Anfitriões",
+        "titulo": "Guias Credenciados e Anfitriões Locais em Matinhos",
+        "subtitulo": "Conecte-se com escolas de surfe, condutores ambientais e anfitriões comunitários de Matinhos.",
+        "itens": [
+          {
+            "nome": "Escolas de Surfe do Pico de Matinhos",
+            "tag": "Esportes Náuticos",
+            "desc": "Aulas de surfe, stand-up paddle e leitura de mar",
+            "local": "Av. Atlântica — Próximo ao Pico",
+            "extra": "Idiomas: Português e Inglês"
+          },
+          {
+            "nome": "Condutores do Parque Saint-Hilaire/Lange",
+            "tag": "Ecoturismo",
+            "desc": "Trilhas na Serra da Prata e cachoeiras",
+            "local": "Sede ICMBio — PR-508",
+            "extra": "Idiomas: Português"
+          }
+        ]
+      }
+    ]
+  },
+  "ajuda": {
+    "emergencia": [
+      {
+        "servico": "UPA 24h Praia Grande / Hospital Navegantes",
+        "detalhe": "Av. Juscelino Kubitschek • Atendimento 24h"
+      },
+      {
+        "servico": "Polícia Militar / Bombeiros",
+        "detalhe": "PM: 190 | Bombeiros: 193"
+      }
+    ],
+    "dicas": [
+      "A Praia Mansa de Caiobá é uma das mais indicadas do litoral para crianças e banho tranquilo.",
+      "Utilize as ciclovias contínuas da orla para deslocar-se entre o Centro e Caiobá sem enfrentar trânsito."
+    ]
+  }
+}

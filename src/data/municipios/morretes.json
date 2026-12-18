@@ -1,0 +1,109 @@
+{
+  "slug": "morretes",
+  "historia": {
+    "resumo": "Fundada em 1733 pelo ouvidor Rafael Pires Pardinho, Morretes cresceu às margens do Rio Nhundiaquara como ponto de pouso de tropeiros que desciam a Serra do Mar vindos de Curitiba. No século XIX, prosperou com os engenhos de erva-mate e aguardente, legando um centro histórico preservado.",
+    "marcos": [
+      {
+        "ano": "1733",
+        "titulo": "Demarcação da Freguesia",
+        "desc": "Fundação oficial às margens do Rio Nhundiaquara."
+      },
+      {
+        "ano": "1873",
+        "titulo": "Conclusão da Estrada da Graciosa",
+        "desc": "Pavimentação da antiga trilha dos tropeiros através da Serra do Mar."
+      },
+      {
+        "ano": "1885",
+        "titulo": "Estação Ferroviária de Morretes",
+        "desc": "Integração à ferrovia Paranaguá–Curitiba, impulsionando o turismo serrano."
+      }
+    ]
+  },
+  "gastronomia": {
+    "pratos": [
+      {
+        "prato": "Barreado Original de Morretes",
+        "onde": "Restaurantes da Rua XV de Novembro (Beira-Rio)",
+        "desc": "Cozido por até 12 horas em panela de barro lacrada com pirão de farinha de mandioca, banana-prata e laranja."
+      },
+      {
+        "prato": "Cachaça Artesanal de Morretes",
+        "onde": "Alambiques da região (Porto de Cima e Anhaia)",
+        "desc": "Aguardentes premiadas envelhecidas em tonéis de carvalho, amburana e jequitibá."
+      },
+      {
+        "prato": "Bala de Banana & Sorvete de Gengibre",
+        "onde": "Feirinha de Artesanato no Centro",
+        "desc": "Doces tradicionais produzidos com frutas cultivadas nos sítios da serra."
+      }
+    ],
+    "diretorio": []
+  },
+  "roteiros": {
+    "atracoes": [
+      {
+        "titulo": "Passeio de Trem pela Serra do Mar",
+        "tipo": "Ferroviário",
+        "desc": "Viagem panorâmica entre Curitiba e Morretes cruzando pontes suspensas e túneis na Mata Atlântica."
+      },
+      {
+        "titulo": "Descida pela Estrada da Graciosa",
+        "tipo": "Cênico",
+        "desc": "Trajeto histórico cercado por hortênsias, mirantes e recantos para piquenique."
+      },
+      {
+        "titulo": "Boia-Cross no Rio Nhundiaquara",
+        "tipo": "Aventura",
+        "desc": "Descida divertida pelas águas cristalinas do rio em meio à floresta."
+      },
+      {
+        "titulo": "Parque Estadual Pico do Marumbi",
+        "tipo": "Montanhismo",
+        "desc": "Berço do montanhismo no Brasil, com trilhas e escaladas técnicas."
+      }
+    ],
+    "eventos": []
+  },
+  "guias": {
+    "secoes": [
+      {
+        "badge": "Guias & Anfitriões",
+        "titulo": "Guias Credenciados e Anfitriões Locais em Morretes",
+        "subtitulo": "Conecte-se com condutores de montanha, agências de receptivo e anfitriões comunitários de Morretes.",
+        "itens": [
+          {
+            "nome": "Condutores de Montanha do Marumbi",
+            "tag": "Montanhismo",
+            "desc": "Trilhas na Serra do Mar, Pico do Marumbi e Caminho do Itupava",
+            "local": "Estação Marumbi / Porto de Cima",
+            "extra": "Idiomas: Português e Inglês"
+          },
+          {
+            "nome": "Agências de Receptivo Local (Centro Histórico)",
+            "tag": "Receptivo Local",
+            "desc": "Traslado trem/van, boia-cross e roteiro dos alambiques",
+            "local": "Rua XV de Novembro — Centro",
+            "extra": "Idiomas: Português, Inglês e Espanhol"
+          }
+        ]
+      }
+    ]
+  },
+  "ajuda": {
+    "emergencia": [
+      {
+        "servico": "Hospital e Maternidade Dr. Alcídio Bortolin",
+        "detalhe": "Rua Padre Saviniano, 412 • Atendimento 24h"
+      },
+      {
+        "servico": "Posto da Polícia Rodoviária (Estrada da Graciosa)",
+        "detalhe": "PR-410 • Informações sobre condições da serra"
+      }
+    ],
+    "dicas": [
+      "Em dias de chuva intensa na serra, verifique as condições de tráfego da Estrada da Graciosa antes de subir.",
+      "Para o passeio de trem, reserve os bilhetes com antecedência — especialmente aos fins de semana e feriados."
+    ]
+  }
+}

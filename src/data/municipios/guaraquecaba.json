@@ -1,0 +1,104 @@
+{
+  "slug": "guaraquecaba",
+  "historia": {
+    "resumo": "Maior município em extensão territorial do litoral paranaense, Guaraqueçaba teve ocupação iniciada no século XVI e tornou-se município em 1880. Isolada geograficamente pelas montanhas da Serra do Mar e pelo complexo estuarino-lagunar, preservou o maior contínuo de Mata Atlântica do país e tradições caiçaras centenárias.",
+    "marcos": [
+      {
+        "ano": "1880",
+        "titulo": "Emancipação Política",
+        "desc": "Criação do município abrangendo vilas continentais e ilhas do complexo lagunar."
+      },
+      {
+        "ano": "1989",
+        "titulo": "Criação do Parque Nacional do Superagui",
+        "desc": "Proteção federal de 34 mil hectares de ilhas, restingas e manguezais."
+      },
+      {
+        "ano": "1999",
+        "titulo": "Patrimônio Natural da Humanidade (UNESCO)",
+        "desc": "Reconhecimento internacional da Reserva da Biosfera da Mata Atlântica na região."
+      }
+    ]
+  },
+  "gastronomia": {
+    "pratos": [
+      {
+        "prato": "Peixe Fresco Grelhado na Folha de Bananeira",
+        "onde": "Vila de Superagui e Sede",
+        "desc": "Pescado do dia temperado com ervas locais, servido com arroz, pirão e banana."
+      },
+      {
+        "prato": "Marisco Lambe-Lambe",
+        "onde": "Ilha das Peças e Barra do Ararapira",
+        "desc": "Mariscos cozidos com arroz temperado, prato típico das comunidades insulares."
+      },
+      {
+        "prato": "Farinha de Mandioca Torrada na Casa de Farinha",
+        "onde": "Comunidades rurais do Tagaçaba",
+        "desc": "Produção artesanal em fornos à lenha que acompanha toda a culinária local."
+      }
+    ],
+    "diretorio": []
+  },
+  "roteiros": {
+    "atracoes": [
+      {
+        "titulo": "Parque Nacional do Superagui",
+        "tipo": "Natureza",
+        "desc": "Praia deserta de 38 km, vilarejo caiçara acolhedor e habitat do raro mico-leão-da-cara-preta."
+      },
+      {
+        "titulo": "Ilha das Peças & Botos-Cinza",
+        "tipo": "Vida Marinha",
+        "desc": "Avistamento de golfinhos (botos-cinza) que nadam próximos aos trapiches e embarcações."
+      },
+      {
+        "titulo": "Reserva Natural Salto Morato",
+        "tipo": "Cachoeira",
+        "desc": "Queda d'água de cerca de 100 metros em meio à floresta preservada, com aquário natural e trilhas."
+      }
+    ],
+    "eventos": []
+  },
+  "guias": {
+    "secoes": [
+      {
+        "badge": "Guias & Anfitriões",
+        "titulo": "Guias Credenciados e Anfitriões Locais em Guaraqueçaba",
+        "subtitulo": "Conecte-se com anfitriões caiçaras, barqueiros e condutores comunitários de Guaraqueçaba.",
+        "itens": [
+          {
+            "nome": "Anfitriões Caiçaras da Vila de Superagui",
+            "tag": "Turismo Comunitário",
+            "desc": "Pousadas familiares, trilhas na ilha e rodas de fandango",
+            "local": "Vila de Superagui — Trapiche",
+            "extra": "Idiomas: Português"
+          },
+          {
+            "nome": "Barqueiros do Trapiche de Guaraqueçaba",
+            "tag": "Travessias & Baías",
+            "desc": "Navegação pelo Canal do Varadouro, Ilha das Peças e baías",
+            "local": "Trapiche Municipal — Centro",
+            "extra": "Idiomas: Português"
+          }
+        ]
+      }
+    ]
+  },
+  "ajuda": {
+    "emergencia": [
+      {
+        "servico": "Hospital Municipal de Guaraqueçaba",
+        "detalhe": "Rua Paula Miranda, s/n — Centro • Atendimento 24h"
+      },
+      {
+        "servico": "Base ICMBio — Parque Nacional do Superagui",
+        "detalhe": "Apoio e orientação ambiental na Vila de Superagui"
+      }
+    ],
+    "dicas": [
+      "Leve dinheiro em espécie: em comunidades insulares como Superagui e Ilha das Peças o sinal de internet pode oscilar.",
+      "A estrada PR-405 possui trechos de terra; consulte as condições climáticas ou prefira o acesso de barco por Paranaguá."
+    ]
+  }
+}

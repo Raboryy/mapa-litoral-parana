@@ -1,0 +1,104 @@
+{
+  "slug": "guaratuba",
+  "historia": {
+    "resumo": "A Vila de São Luís de Guaratuba da Marinha foi fundada em 1771 por determinação do Morgado de Mateus, governador da Capitania de São Paulo, com objetivo estratégico de povoar e proteger o litoral sul. Seu nome em tupi-guarani significa 'muitos guarás', ave de plumagem vermelha típica da baía.",
+    "marcos": [
+      {
+        "ano": "1768",
+        "titulo": "Igreja Matriz de N. Sra. do Bom Sucesso",
+        "desc": "Erguida em pedra e óleo de baleia no centro histórico, é um dos templos mais antigos do Paraná."
+      },
+      {
+        "ano": "1771",
+        "titulo": "Fundação Oficial da Vila",
+        "desc": "Instalação administrativa reunindo famílias açorianas e paulistas às margens da baía."
+      },
+      {
+        "ano": "1950",
+        "titulo": "Expansão Balneária",
+        "desc": "Abertura de estradas e consolidação como destino turístico de veraneio."
+      }
+    ]
+  },
+  "gastronomia": {
+    "pratos": [
+      {
+        "prato": "Ostra Nativa de Guaratuba",
+        "onde": "Comunidade do Cabaraquara",
+        "desc": "Cultivadas nas águas limpas da baía, servidas frescas ao natural, gratinadas ou ao bafo."
+      },
+      {
+        "prato": "Tainha Assada na Brasa",
+        "onde": "Orla Central e Caieiras",
+        "desc": "Recheada com farofa de camarão durante a temporada de inverno."
+      },
+      {
+        "prato": "Caldeirada de Frutos do Mar",
+        "onde": "Restaurantes da Baía",
+        "desc": "Ensopado rico de peixes locais, mariscos, lula e camarão."
+      }
+    ],
+    "diretorio": []
+  },
+  "roteiros": {
+    "atracoes": [
+      {
+        "titulo": "Morro do Brejatuba (Morro do Cristo)",
+        "tipo": "Mirante",
+        "desc": "Subida acessível com vista panorâmica de toda a orla de Guaratuba e da Serra do Mar."
+      },
+      {
+        "titulo": "Passeio de Escuna pela Baía",
+        "tipo": "Náutico",
+        "desc": "Roteiro passando pelas ilhas internas, manguezais e parada no Salto Parati."
+      },
+      {
+        "titulo": "Praia Brava, Caieiras e Prainha",
+        "tipo": "Praias & Surfe",
+        "desc": "Trechos variados entre mar aberto para surfistas e águas abrigadas junto ao canal."
+      }
+    ],
+    "eventos": []
+  },
+  "guias": {
+    "secoes": [
+      {
+        "badge": "Guias & Anfitriões",
+        "titulo": "Guias Credenciados e Anfitriões Locais em Guaratuba",
+        "subtitulo": "Conecte-se com condutores ambientais, barqueiros e anfitriões comunitários de Guaratuba.",
+        "itens": [
+          {
+            "nome": "Rota da Ostra — Guias do Cabaraquara",
+            "tag": "Receptivo Local",
+            "desc": "Turismo gastronômico, fazendas marinhas e passeios de barco",
+            "local": "Estrada do Cabaraquara, km 6",
+            "extra": "Idiomas: Português"
+          },
+          {
+            "nome": "Operadores Náuticos do Trapiche Central",
+            "tag": "Náutico & Pesca",
+            "desc": "Pesca esportiva na baía e acesso ao Salto Parati",
+            "local": "Praça Coronel Alexandre Mafra",
+            "extra": "Idiomas: Português e Espanhol"
+          }
+        ]
+      }
+    ]
+  },
+  "ajuda": {
+    "emergencia": [
+      {
+        "servico": "Pronto Socorro Municipal de Guaratuba",
+        "detalhe": "Av. 29 de Abril, s/n — Centro • Atendimento 24h"
+      },
+      {
+        "servico": "Corpo de Bombeiros / Guarda-Vidas",
+        "detalhe": "Emergência: 193 • Postos ativos em toda a orla"
+      }
+    ],
+    "dicas": [
+      "A travessia da Baía de Guaratuba entre Caieiras e Caiobá é feita por Ferry-Boat 24 horas por dia.",
+      "Na alta temporada, planeje horários alternativos para a travessia do ferry ou utilize a rota pela BR-376/SC-417."
+    ]
+  }
+}

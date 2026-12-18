@@ -1,0 +1,156 @@
+[
+  {
+    "id": "1",
+    "slug": "paranagua",
+    "nome": "Paranaguá",
+    "corMapa": "#1D3494",
+    "corUi": "#1D3494",
+    "textoClaroUi": true,
+    "focoEscuro": false,
+    "subtitulo": "Berço da civilização paranaense, centro histórico colonial e portal para a Ilha do Mel.",
+    "fundacao": "29/07/1648",
+    "area": "826,67 km²",
+    "populacao": "145.829 hab.",
+    "vocacao": "Portuária, Histórica e Ilhas",
+    "acesso": "BR-277 e Ferrovia",
+    "coordenadas": { "lat": -25.5163, "lng": -48.5225 },
+    "videoYoutube": {
+      "id": "uM36Qbw83HA",
+      "titulo": "Conheça Paranaguá",
+      "labelMinimizado": "Ver vídeo de Paranaguá",
+      "descricao": "Vídeo panorâmico apresentando o centro histórico, a Baía de Paranaguá e a Ilha do Mel."
+    }
+  },
+  {
+    "id": "2",
+    "slug": "guaratuba",
+    "nome": "Guaratuba",
+    "corMapa": "#59162B",
+    "corUi": "#59162B",
+    "textoClaroUi": true,
+    "focoEscuro": false,
+    "subtitulo": "Praias oceânicas extensas, baía navegável e tradição histórica na divisa com Santa Catarina.",
+    "fundacao": "29/04/1771",
+    "area": "1.326,67 km²",
+    "populacao": "42.062 hab.",
+    "vocacao": "Veraneio, Pesca e Baía",
+    "acesso": "PR-412 e Ferry-Boat",
+    "coordenadas": { "lat": -25.8828, "lng": -48.5747 },
+    "videoYoutube": {
+      "id": "Azayrg8BUpA",
+      "titulo": "Conheça Guaratuba",
+      "labelMinimizado": "Ver vídeo de Guaratuba",
+      "descricao": "Vídeo ilustrativo das praias, baía e pontos turísticos de Guaratuba."
+    }
+  },
+  {
+    "id": "3",
+    "slug": "matinhos",
+    "nome": "Matinhos",
+    "corMapa": "#E62E2D",
+    "corUi": "#C81E1D",
+    "textoClaroUi": true,
+    "focoEscuro": false,
+    "subtitulo": "Capital do surfe paranaense, famosa pelos balneários de Caiobá e pela orla revitalizada.",
+    "fundacao": "12/06/1967",
+    "area": "117,89 km²",
+    "populacao": "39.259 hab.",
+    "vocacao": "Balneário & Esportes Náuticos",
+    "acesso": "PR-412 e PR-508",
+    "coordenadas": { "lat": -25.8178, "lng": -48.5428 },
+    "videoYoutube": {
+      "id": "ftBGb5PqPjY",
+      "titulo": "Conheça Matinhos",
+      "labelMinimizado": "Ver vídeo de Matinhos",
+      "descricao": "Vídeo ilustrativo de Matinhos, Caiobá, Morro do Boi e da orla revitalizada."
+    }
+  },
+  {
+    "id": "4",
+    "slug": "pontal-do-parana",
+    "nome": "Pontal do Paraná",
+    "corMapa": "#F25C05",
+    "corUi": "#F25C05",
+    "textoClaroUi": false,
+    "focoEscuro": true,
+    "subtitulo": "23 km de praias distribuídos em 48 balneários com 100% de balneabilidade excelente, esculturas turísticas, ecoturismo e o embarque mais rápido para a Ilha do Mel.",
+    "fundacao": "20/12/1995",
+    "area": "200,41 km²",
+    "populacao": "30.425 hab.",
+    "vocacao": "48 Balneários, Náutico & Ecoturismo",
+    "acesso": "PR-407 e PR-412",
+    "coordenadas": { "lat": -25.6736, "lng": -48.5111 },
+    "videoYoutube": {
+      "id": "Ed-v9cvx8_k",
+      "titulo": "Conheça Pontal do Paraná",
+      "labelMinimizado": "Ver vídeo de Pontal do Paraná",
+      "descricao": "Vídeo ilustrativo dos 48 balneários, praias, esculturas e ecoturismo de Pontal do Paraná."
+    }
+  },
+  {
+    "id": "5",
+    "slug": "morretes",
+    "nome": "Morretes",
+    "corMapa": "#B8D935",
+    "corUi": "#B8D935",
+    "textoClaroUi": false,
+    "focoEscuro": true,
+    "subtitulo": "Joia histórica aos pés da Serra do Mar, berço do Barreado e destino do famoso passeio de trem.",
+    "fundacao": "31/10/1733",
+    "area": "684,58 km²",
+    "populacao": "18.309 hab.",
+    "vocacao": "Gastronomia, História e Serra",
+    "acesso": "Estrada da Graciosa, BR-277 e Trem",
+    "coordenadas": { "lat": -25.4767, "lng": -48.8344 },
+    "videoYoutube": {
+      "id": "OHlNh7CzK5w",
+      "titulo": "Conheça Morretes",
+      "labelMinimizado": "Ver vídeo de Morretes",
+      "descricao": "Vídeo ilustrativo de Morretes, do Rio Nhundiaquara, da Serra do Mar e do passeio de trem."
+    }
+  },
+  {
+    "id": "6",
+    "slug": "antonina",
+    "nome": "Antonina",
+    "corMapa": "#F7C318",
+    "corUi": "#F7C318",
+    "textoClaroUi": false,
+    "focoEscuro": true,
+    "subtitulo": "Cidade histórica tombada no fundo da baía, emoldurada pelas montanhas da Serra do Mar.",
+    "fundacao": "06/11/1797",
+    "area": "882,31 km²",
+    "populacao": "18.091 hab.",
+    "vocacao": "Cultura, Patrimônio e Ecoturismo",
+    "acesso": "PR-408 e Estrada da Graciosa",
+    "coordenadas": { "lat": -25.4286, "lng": -48.7119 },
+    "videoYoutube": {
+      "id": "xc58vHdSggc",
+      "titulo": "Conheça Antonina",
+      "labelMinimizado": "Ver vídeo de Antonina",
+      "descricao": "Vídeo ilustrativo do centro histórico tombado, Baía de Antonina e Ponta da Pita."
+    }
+  },
+  {
+    "id": "7",
+    "slug": "guaraquecaba",
+    "nome": "Guaraqueçaba",
+    "corMapa": "#1B5E3A",
+    "corUi": "#1B5E3A",
+    "textoClaroUi": true,
+    "focoEscuro": false,
+    "subtitulo": "Santuário ecológico da Mata Atlântica, lar do Parque Nacional do Superagui e da cultura caiçara.",
+    "fundacao": "11/03/1880",
+    "area": "2.017,03 km²",
+    "populacao": "7.430 hab.",
+    "vocacao": "Ecoturismo e Cultura Caiçara",
+    "acesso": "Barco (via Paranaguá) ou PR-405",
+    "coordenadas": { "lat": -25.2967, "lng": -48.3292 },
+    "videoYoutube": {
+      "id": "aeoVGa4yUqc",
+      "titulo": "Conheça Guaraqueçaba",
+      "labelMinimizado": "Ver vídeo de Guaraqueçaba",
+      "descricao": "Vídeo ilustrativo de Guaraqueçaba, Parque Nacional do Superagui e Mata Atlântica."
+    }
+  }
+]

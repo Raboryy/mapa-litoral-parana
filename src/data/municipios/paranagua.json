@@ -1,0 +1,131 @@
+{
+  "slug": "paranagua",
+  "historia": {
+    "resumo": "Fundada oficialmente em 29 de julho de 1648, Paranaguá é o município-mãe do Paraná. Antes mesmo da chegada dos colonizadores portugueses, suas baías e ilhas eram habitadas pelos povos sambaquieiros e indígenas Carijós. O ciclo do ouro de aluvião no século XVII e, posteriormente, a exportação de erva-mate e café transformaram a cidade no principal entreposto marítimo do sul do Brasil.",
+    "marcos": [
+      {
+        "ano": "1550–1648",
+        "titulo": "Ocupação Inicial e Pelourinho",
+        "desc": "Estabelecimento dos primeiros núcleos na Ilha da Cotinga e elevação à categoria de Vila em 1648."
+      },
+      {
+        "ano": "1755",
+        "titulo": "Colégio dos Jesuítas",
+        "desc": "Construção do prédio colonial que hoje abriga o Museu de Arqueologia e Etnologia (MAE/UFPR)."
+      },
+      {
+        "ano": "1885",
+        "titulo": "Estrada de Ferro Paranaguá–Curitiba",
+        "desc": "Inauguração da obra-prima da engenharia que conectou o porto ao planalto paranaense."
+      },
+      {
+        "ano": "1935",
+        "titulo": "Porto Organizado Dom Pedro II",
+        "desc": "Modernização portuária que consolidou Paranaguá como grande porto brasileiro."
+      }
+    ]
+  },
+  "gastronomia": {
+    "pratos": [
+      {
+        "prato": "Cambira Tradicional",
+        "onde": "Mercado Municipal e Ilha dos Valadares",
+        "desc": "Peixe (geralmente tainha) salgado e defumado artesanalmente, cozido com banana-da-terra e servido com pirão."
+      },
+      {
+        "prato": "Barreado Caiçara",
+        "onde": "Restaurantes da Rua da Praia",
+        "desc": "Carne bovina cozida lentamente em panela de barro vedada, acompanhada de farinha de mandioca e banana."
+      },
+      {
+        "prato": "Pastel de Camarão & Caldo de Cana",
+        "onde": "Mercado do Café (Centro Histórico)",
+        "desc": "Clássico da gastronomia popular parnanguara no prédio histórico às margens do Rio Itiberê."
+      },
+      {
+        "prato": "Frutos do Mar da Baía",
+        "onde": "Nova Brasília e Encantadas (Ilha do Mel)",
+        "desc": "Moquecas, camarões empanados e ostras frescas colhidas nas comunidades pesqueiras."
+      }
+    ],
+    "diretorio": []
+  },
+  "roteiros": {
+    "atracoes": [
+      {
+        "titulo": "Ilha do Mel (Encantadas e Nova Brasília)",
+        "tipo": "Natureza & Praias",
+        "desc": "Trilhas ecológicas sem carros, Farol das Conchas, Gruta das Encantadas e Fortaleza de N. Sra. dos Prazeres."
+      },
+      {
+        "titulo": "Centro Histórico & Rua da Praia",
+        "tipo": "Cultura & Arquitetura",
+        "desc": "Casarões coloniais, Igreja de São Benedito, Fonte da Fontinha e Museu de Arqueologia (MAE/UFPR)."
+      },
+      {
+        "titulo": "Ilha dos Valadares & Fandango",
+        "tipo": "Cultura Viva",
+        "desc": "Travessia sobre o Rio Itiberê para conhecer os mestres do Fandango Caiçara e luthiers de rabeca."
+      },
+      {
+        "titulo": "Passeio Náutico pela Baía de Paranaguá",
+        "tipo": "Ecoturismo",
+        "desc": "Roteiro de barco contornando a Ilha da Cotinga, manguezais e avistamento de botos-cinza."
+      }
+    ],
+    "eventos": []
+  },
+  "guias": {
+    "secoes": [
+      {
+        "badge": "Guias & Anfitriões",
+        "titulo": "Guias Credenciados e Anfitriões Locais em Paranaguá",
+        "subtitulo": "Conecte-se com condutores ambientais, barqueiros e anfitriões comunitários de Paranaguá.",
+        "itens": [
+          {
+            "nome": "Associação de Condutores da Ilha do Mel",
+            "tag": "Receptivo Local",
+            "desc": "Trilhas históricas, Fortaleza e observação de aves",
+            "local": "Posto de Informações — Trapiche de Brasília",
+            "extra": "Idiomas: Português, Inglês e Espanhol"
+          },
+          {
+            "nome": "Barqueiros da Rua da Praia (ABARPAR)",
+            "tag": "Travessias & Baía",
+            "desc": "Travessias para Ilha do Mel, Ilha da Cotinga e Superagui",
+            "local": "Trapiche Municipal — Centro Histórico",
+            "extra": "Idiomas: Português"
+          },
+          {
+            "nome": "Coletivo Cultural Fandango Vivo",
+            "tag": "Cultura Viva",
+            "desc": "Vivências musicais, oficinas de rabeca e bailes tradicionais",
+            "local": "Ilha dos Valadares — Praça Cyro Abalém",
+            "extra": "Idiomas: Português"
+          }
+        ]
+      }
+    ]
+  },
+  "ajuda": {
+    "emergencia": [
+      {
+        "servico": "Hospital Regional do Litoral",
+        "detalhe": "Rua Presciliano Corrêa, s/n — Centro • Atendimento 24h"
+      },
+      {
+        "servico": "Polícia Militar / Guarda Civil",
+        "detalhe": "Emergência: 190 | Guarda Municipal: 153"
+      },
+      {
+        "servico": "Capitania dos Portos do Paraná",
+        "detalhe": "Rua Benjamim Constant, 707 • Emergência Náutica: 185"
+      }
+    ],
+    "dicas": [
+      "O embarque para a Ilha do Mel por Paranaguá parte do trapiche na Rua da Praia (travessia de ~1h30) ou via Pontal do Sul (10 a 25 min).",
+      "Na Ilha do Mel não circulam veículos motorizados; leve calçados confortáveis e lanterna para caminhadas noturnas.",
+      "Estacionamentos credenciados funcionam 24h próximos ao terminal de embarque no Centro Histórico."
+    ]
+  }
+}

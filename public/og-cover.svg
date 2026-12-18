@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="gravura-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.2" fill="#F7F2E7" fill-opacity="0.06" />
+      <circle cx="16" cy="16" r="1.2" fill="#11241B" fill-opacity="0.12" />
+    </pattern>
+  </defs>
+
+  <!-- Fundo Mata Atlântica -->
+  <rect width="1200" height="630" fill="#113524" />
+  <rect width="1200" height="630" fill="url(#gravura-dots)" />
+
+  <!-- Formas orgânicas decorativas -->
+  <circle cx="80" cy="60" r="180" fill="#194832" fill-opacity="0.7" />
+  <circle cx="1140" cy="590" r="210" fill="#F25C05" fill-opacity="0.16" />
+
+  <!-- Borda externa estilo xilogravura -->
+  <rect x="28" y="28" width="1144" height="574" rx="28" fill="none" stroke="#F7F2E7" stroke-opacity="0.2" stroke-width="3" />
+
+  <!-- Coluna esquerda: Tipografia e selo -->
+  <g transform="translate(80, 110)">
+    <rect x="0" y="0" width="376" height="44" rx="22" fill="#F25C05" stroke="#11241B" stroke-width="3" />
+    <circle cx="24" cy="22" r="5" fill="#11241B" />
+    <text x="42" y="28" fill="#11241B" font-family="system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="1.5">
+      7 TERRITÓRIOS VIVOS • PARANÁ
+    </text>
+
+    <text x="0" y="132" fill="#F7F2E7" font-family="Georgia, serif" font-size="68" font-weight="800">
+      Litoral do
+    </text>
+    <text x="0" y="206" fill="#F7C318" font-family="Georgia, serif" font-size="68" font-weight="800" font-style="italic">
+      Paraná
+    </text>
+
+    <text x="0" y="268" fill="#EAE1CE" font-family="system-ui, sans-serif" font-size="24" font-weight="500">
+      Mapa Interativo dos 7 Municípios
+    </text>
+    <text x="0" y="304" fill="#B8D935" font-family="system-ui, sans-serif" font-size="20" font-weight="700">
+      História • Gastronomia • Roteiros • Guias • Ajuda
+    </text>
+
+    <!-- Chips dos 7 municípios -->
+    <g transform="translate(0, 348)" font-family="system-ui, sans-serif" font-size="15" font-weight="800">
+      <rect x="0" y="0" width="128" height="34" rx="10" fill="#1D3494" stroke="#11241B" stroke-width="2.5" />
+      <text x="64" y="22" text-anchor="middle" fill="#F7F2E7">1 Paranaguá</text>
+
+      <rect x="140" y="0" width="128" height="34" rx="10" fill="#59162B" stroke="#11241B" stroke-width="2.5" />
+      <text x="204" y="22" text-anchor="middle" fill="#F7F2E7">2 Guaratuba</text>
+
+      <rect x="280" y="0" width="118" height="34" rx="10" fill="#C81E1D" stroke="#11241B" stroke-width="2.5" />
+      <text x="339" y="22" text-anchor="middle" fill="#F7F2E7">3 Matinhos</text>
+
+      <rect x="410" y="0" width="176" height="34" rx="10" fill="#F25C05" stroke="#11241B" stroke-width="2.5" />
+      <text x="498" y="22" text-anchor="middle" fill="#11241B">4 Pontal do Paraná</text>
+
+      <rect x="0" y="46" width="118" height="34" rx="10" fill="#B8D935" stroke="#11241B" stroke-width="2.5" />
+      <text x="59" y="68" text-anchor="middle" fill="#11241B">5 Morretes</text>
+
+      <rect x="130" y="46" width="118" height="34" rx="10" fill="#F7C318" stroke="#11241B" stroke-width="2.5" />
+      <text x="189" y="68" text-anchor="middle" fill="#11241B">6 Antonina</text>
+
+      <rect x="260" y="46" width="160" height="34" rx="10" fill="#1B5E3A" stroke="#11241B" stroke-width="2.5" />
+      <text x="340" y="68" text-anchor="middle" fill="#F7F2E7">7 Guaraqueçaba</text>
+    </g>
+  </g>
+
+  <!-- Coluna direita: Cartão do Mapa Vetorial -->
+  <g transform="translate(745, 76)">
+    <rect x="8" y="8" width="380" height="476" rx="28" fill="#0B2217" />
+    <rect x="0" y="0" width="380" height="476" rx="28" fill="#F7F2E7" stroke="#11241B" stroke-width="4" />
+    <rect x="18" y="18" width="344" height="440" rx="20" fill="#E5F2F2" />
+
+    <!-- Silhueta real dos 7 territórios escalada para o cartão -->
+    <g transform="translate(18, 22) scale(0.51)" stroke="#11241B" stroke-width="4.5" stroke-linejoin="round">
+      <!-- 7 Guaraqueçaba -->
+      <path fill="#1B5E3A" d="M 375,20 L 392,28 L 405,22 L 420,42 L 442,48 L 455,75 L 478,88 L 495,120 L 515,132 L 512,158 L 538,165 L 542,195 L 568,215 L 615,232 L 642,238 L 622,265 L 592,285 L 565,325 L 542,338 L 535,365 L 502,388 L 485,405 L 468,395 L 475,372 L 455,358 L 448,378 L 432,372 L 438,342 L 420,335 L 405,348 L 398,325 L 382,318 L 372,335 L 358,315 L 342,320 L 330,305 L 315,295 L 295,282 L 285,260 L 265,245 L 262,215 L 275,185 L 295,165 L 315,135 L 335,105 L 352,75 L 362,42 Z" />
+      <!-- 6 Antonina -->
+      <path fill="#F7C318" d="M 218,145 L 245,148 L 262,162 L 262,195 L 265,245 L 285,260 L 295,282 L 315,295 L 325,315 L 302,328 L 282,322 L 268,342 L 252,338 L 242,358 L 255,375 L 248,398 L 235,405 L 218,388 L 195,375 L 182,345 L 165,320 L 155,285 L 168,245 L 172,205 L 195,175 Z" />
+      <!-- 5 Morretes -->
+      <path fill="#B8D935" d="M 155,285 L 165,320 L 182,345 L 195,375 L 218,388 L 235,405 L 242,422 L 232,455 L 228,488 L 222,512 L 195,518 L 162,522 L 135,535 L 105,552 L 85,565 L 82,535 L 95,495 L 92,455 L 108,415 L 118,365 L 132,320 Z" />
+      <!-- 1 Paranaguá -->
+      <path fill="#1D3494" d="M 242,422 L 268,418 L 295,428 L 318,422 L 338,432 L 352,418 L 372,428 L 365,452 L 378,468 L 372,488 L 352,495 L 348,515 L 332,522 L 322,542 L 312,568 L 298,582 L 282,565 L 272,535 L 252,518 L 222,512 L 228,488 L 232,455 Z" />
+      <path fill="#1D3494" d="M 442,462 L 468,465 L 488,482 L 482,502 L 462,498 L 445,485 Z" />
+      <!-- 4 Pontal do Paraná -->
+      <path fill="#F25C05" d="M 378,468 L 402,458 L 425,452 L 435,468 L 432,495 L 412,518 L 388,542 L 365,565 L 342,575 L 325,565 L 332,542 L 348,515 L 352,495 L 372,488 Z" />
+      <!-- 3 Matinhos -->
+      <path fill="#E62E2D" d="M 282,565 L 298,582 L 312,568 L 325,565 L 342,575 L 365,565 L 348,595 L 332,622 L 318,645 L 298,642 L 295,618 L 282,598 Z" />
+      <!-- 2 Guaratuba -->
+      <path fill="#59162B" d="M 105,552 L 135,535 L 162,522 L 195,518 L 222,512 L 252,518 L 272,535 L 282,565 L 282,598 L 295,618 L 298,642 L 318,645 L 312,675 L 302,705 L 288,732 L 268,728 L 258,708 L 245,728 L 195,732 L 135,732 L 85,732 L 75,705 L 82,665 L 98,642 L 125,638 L 148,628 L 122,612 L 98,592 Z" />
+    </g>
+  </g>
+</svg>

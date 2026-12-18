@@ -1,0 +1,373 @@
+{
+  "slug": "pontal-do-parana",
+  "historia": {
+    "resumo": "Originalmente habitado por povos sambaquieiros e comunidades indígenas Guarani, o território de Pontal do Paraná foi doado pelo Governo do Estado a Paranaguá em 1951. Na década de 1980, a instalação de grandes empresas trouxe mais de 3.000 operários e impulsionou a criação do Centro de Biologia Marinha (CBM) e do Centro de Estudos do Mar da UFPR (CEM). Após movimento popular iniciado em 1987, conquistou sua emancipação política pela Lei Estadual nº 11.252, em 20 de dezembro de 1995.",
+    "marcos": [
+      {
+        "ano": "Pré-história",
+        "titulo": "Sambaquis & Povos Originários",
+        "desc": "Presença ancestral dos sambaquieiros e indígenas; o Sambaqui do Guaraguaçu foi tombado em 1982 pelo Patrimônio Histórico do PR."
+      },
+      {
+        "ano": "1951",
+        "titulo": "Doação da Área Estadual",
+        "desc": "O Governo do Estado do Paraná doa a área litorânea ao município de Paranaguá."
+      },
+      {
+        "ano": "Anos 1980",
+        "titulo": "Expansão Urbana e CEM-UFPR",
+        "desc": "Chegada de mais de 3.000 trabalhadores e implantação do Centro de Biologia Marinha e do Centro de Estudos do Mar (UFPR) em Pontal do Sul."
+      },
+      {
+        "ano": "1987",
+        "titulo": "Movimento de Emancipação",
+        "desc": "Moradores dos balneários organizam a reivindicação pela autonomia política da região."
+      },
+      {
+        "ano": "20/12/1995",
+        "titulo": "Emancipação Oficial (Lei nº 11.252)",
+        "desc": "Criação oficial de Pontal do Paraná, reunindo 48 balneários ao longo de 23 km de praias oceânicas."
+      }
+    ]
+  },
+  "gastronomia": {
+    "pratos": [
+      {
+        "prato": "Cambira Tradicional (Símbolo Caiçara)",
+        "onde": "Simples Gastrobar (Praia de Leste) e Festival de Gastronomia Caiçara",
+        "desc": "Originada na fartura da tainha, quando o peixe era salgado e pendurado no cipó 'Imbira' para secar ao sol ou no fogão à lenha. Preparada com peixe defumado, banana, farinha e especiarias, servida com pirão e arroz."
+      },
+      {
+        "prato": "Caranguejo-Uçá na Temporada",
+        "onde": "Circuito do Festival do Caranguejo e Praça de Shangri-lá",
+        "desc": "Consumido legalmente de 1º de dezembro a 14 de março (respeitando as paradas de 'andada' em jan/fev), tanto na clássica dúzia quanto em pastéis, coxinhas, risotos, lasanhas e hambúrgueres."
+      },
+      {
+        "prato": "Frutos do Mar Frescos o Ano Todo",
+        "onde": "Restaurantes de Praia de Leste, Ipanema, Shangri-lá e Pontal do Sul",
+        "desc": "Sequências de camarão branco, peixes na chapa, anéis de lula, casquinha de siri e bolinhos pescados artesanalmente na costa."
+      },
+      {
+        "prato": "Café Caiçara do Guaraguaçu",
+        "onde": "Comunidade do Guaraguaçu",
+        "desc": "Mesa colonial regional com pães artesanais, bolos, geleias, patês e sucos naturais preparados com ingredientes locais."
+      }
+    ],
+    "diretorio": [
+      {
+        "nome": "Simples Gastrobar",
+        "detalhe": "Av. Lauro Teixeira Neto, 230 (Calçadão de Praia de Leste) • Tel.: (41) 99967-3293 • Seg–Sáb 11h–23h, Dom 11h–16h (Cambira o ano inteiro)"
+      },
+      {
+        "nome": "Bares & Restaurantes Citados no Portal",
+        "detalhe": "Gaivotas Burguer Beers • Restaurante e Lancheira P29 • Restaurante Yemanjá • Restaurante Ilha Bela • Santo Pastel • Buffet Pipol"
+      },
+      {
+        "nome": "Sabores Regionais e Orla",
+        "detalhe": "Caiçara da Neia • Restaurante La Playa • Beira Rio Pastel & Cia • A Baroneza • Karranka Pontal do Sul • Cantinho do Mundo"
+      }
+    ]
+  },
+  "roteiros": {
+    "atracoes": [
+      {
+        "titulo": "48 Balneários & 23 km de Praias",
+        "tipo": "Veraneio & Surfe",
+        "desc": "Águas mornas e 100% de balneabilidade excelente (Praia de Leste, Santa Terezinha, Ipanema, Shangri-lá, Atami, Barrancos, Marissol e Pontal do Sul), ideais para banho, surfe e stand-up paddle."
+      },
+      {
+        "titulo": "Travessia Rápida para a Ilha do Mel",
+        "tipo": "Turismo Náutico",
+        "desc": "Saídas diárias pelo Terminal de Embarque de Pontal do Sul com travessia de 10 a 25 minutos, além de passeios agendados pela Baía de Paranaguá com avistamento de botos."
+      },
+      {
+        "titulo": "Roteiro das 5 Esculturas Turísticas",
+        "tipo": "Cultura & Fotos",
+        "desc": "Caranguejo Gigante (10m — Shangri-lá), Tartaruga-de-Couro (9,75m — Pontal do Sul), Camarão Branco (Praia de Leste), Robalo (4m — Rio Guaraguaçu) e Coruja-Buraqueira (Santa Terezinha, por Índio Artesão)."
+      },
+      {
+        "titulo": "Parque Nacional Marinho das Ilhas dos Currais",
+        "tipo": "Mergulho & Conservação",
+        "desc": "Arquipélago a 11 km de Praia de Leste (ilhas Grapirá, Dois Picos e Filhote — 1.359,69 ha), um dos 3 Parques Nacionais Marinhos do Brasil. Profundidade até 15m; mergulho com autorização do ICMBio (41) 3452-6340."
+      },
+      {
+        "titulo": "Naufrágios 'Dianka e Espera 7' & Projeto RAM/REBIMAR",
+        "tipo": "Mergulho Avançado",
+        "desc": "Considerado o melhor ponto de mergulho do Paraná (21–27m, a 41,7 km da costa), lar de grandes meros e cardumes, somado a mais de 7.500 estruturas de recifes artificiais (MarBrasil/UFPR)."
+      },
+      {
+        "titulo": "Estrada Ecológica do Guaraguaçu & 6 Caminhadas",
+        "tipo": "Ecoturismo",
+        "desc": "Percurso até o Sambaqui (tombado em 1982) passando pela Aldeia Guarani M'Byá Karaguatá Poty, além dos circuitos de 10 km: Ilha do Maciel, Brisa-Mar, Colônia Pereira e Guaraguaçu."
+      },
+      {
+        "titulo": "Lanço da Tainha (Maio a Julho)",
+        "tipo": "Tradição Caiçara",
+        "desc": "Pesca artesanal de inverno com canoas a remo (sem motor) e mutirão de pescadores e turistas puxando redes à areia."
+      },
+      {
+        "titulo": "Navegação de Lazer & Marinas",
+        "tipo": "Polo Náutico",
+        "desc": "Maior concentração de marinas e garagens náuticas do Sul do país, com acesso privilegiado às ilhas da Baía de Paranaguá."
+      }
+    ],
+    "eventos": [
+      {
+        "nome": "Festival do Caranguejo",
+        "periodo": "Dezembro / Janeiro",
+        "desc": "Abertura oficial na Praça de Shangri-lá e circuito gastronômico nos balneários celebrando a temporada do crustáceo."
+      },
+      {
+        "nome": "Arraiá Caiçara",
+        "periodo": "Junho • Balneário Marissol",
+        "desc": "Maior festa junina do litoral paranaense (gratuita, no Calendário Oficial do Estado), com mais de 30 barracas escolares, quadrilhas, carimbó, forró e shows."
+      },
+      {
+        "nome": "Festival de Gastronomia Caiçara",
+        "periodo": "Junho",
+        "desc": "Celebração da Cambira tradicional e releituras da cozinha caiçara local."
+      },
+      {
+        "nome": "Enduro Equestre",
+        "periodo": "Julho • Balneário Barrancos",
+        "desc": "Única pista de praia ativa do Brasil para a modalidade (Campeonato Paranaense e JAN), com provas de 10 km, 20 km, profissionais e 'Endurinho' infantil."
+      },
+      {
+        "nome": "Pontal Motor's & Camacho",
+        "periodo": "Ao longo do ano",
+        "desc": "Pontal Motor's (encontro gratuito de motociclistas no Marissol para ~20 mil pessoas) e Camacho — Festa do Camarão e do Chope em Praia de Leste."
+      }
+    ]
+  },
+  "guias": {
+    "secoes": [
+      {
+        "badge": "Travessias & Passeios Turísticos",
+        "titulo": "Passeios Náuticos, Culturais e Ecoturismo em Pontal do Paraná",
+        "subtitulo": "Operadores oficiais, lanchas, veleiro e vivências culturais com endereço, regras de agendamento e contato direto.",
+        "linkOficial": "https://pontalasuapraia.com.br/passeios-turisticos/",
+        "linkLabel": "Ver todos no portal oficial ↗",
+        "itens": [
+          {
+            "nome": "ABALINE — Travessia Ilha do Mel",
+            "tag": "Travessia Oficial",
+            "desc": "Associação dos Barqueiros do Litoral Norte com linhas regulares diárias (10 a 25 min) para Nova Brasília e Encantadas e venda de bilhetes online.",
+            "local": "Terminal de Embarque — Pontal do Sul",
+            "horario": "Saídas regulares diárias",
+            "telefone": "(41) 3455-2616",
+            "extra": "Instagram: @abaline_pr"
+          },
+          {
+            "nome": "COTRANAUTA",
+            "tag": "Travessia & Baía",
+            "desc": "Cooperativa dos Transportadores Náuticos e Autônomos atuando na travessia oficial à Ilha do Mel e passeios agendados pela Baía de Paranaguá.",
+            "local": "Terminal de Embarque — Pontal do Sul",
+            "horario": "Saídas diárias e sob agendamento",
+            "telefone": "(41) 99139-8094"
+          },
+          {
+            "nome": "Sambaqui Tour",
+            "tag": "Ilhas dos Currais & Aves",
+            "desc": "Passeio 360° em torno do Parque Nacional Marinho das Ilhas dos Currais integrando ecoturismo, aventura e birdwatching (grupos de até 10 pessoas).",
+            "local": "Rua Agrícola, 40 — Jardim Jacarandá (Praia de Leste)",
+            "horario": "Qui a Dom (manhã) • Agendamento obrigatório 24h antes",
+            "telefone": "(41) 99284-6918 / (41) 99937-2427"
+          },
+          {
+            "nome": "Viagem e Mergulho.com",
+            "tag": "Lancha & Roteiros",
+            "desc": "Passeios de lancha para Baía dos Golfinhos (Ilha das Peças), Ilha das Palmas, Superagui, Guaraqueçaba, Porto de Paranaguá, Antonina e guiamento na Ilha do Mel.",
+            "local": "Rua Arthur João de Campos, 447 — Pontal do Sul",
+            "horario": "Agendamento antecipado de 2 a 3 dias",
+            "telefone": "(41) 99672-5338",
+            "extra": "viagememergulho@gmail.com"
+          },
+          {
+            "nome": "Veleiro Limonada",
+            "tag": "Experiência em Veleiro",
+            "desc": "Navegação exclusiva (1 a 4 pessoas) com noções de segurança marinha, manobras de vela, almoço a bordo e certificado de marujo.",
+            "local": "Rua da Soja, s/n — Iate Clube Pontal do Sul",
+            "horario": "Todos os dias • Agendamento com 3 dias de antecedência",
+            "telefone": "(41) 99968-0342"
+          },
+          {
+            "nome": "Recreart — Imersão Guarani",
+            "tag": "Cultura Indígena",
+            "desc": "Visita guiada à Aldeia Indígena Guaviraty (até 44 pessoas) com conversa com líderes comunitários, danças tradicionais e oficina de artesanato.",
+            "local": "Alameda 19 de Dezembro, 238 — Balneário Canoas",
+            "horario": "Sáb e Dom, 14h–17h (exceto nov.) • Agendar 24h antes",
+            "telefone": "(41) 99633-6784",
+            "extra": "recreart.1618@gmail.com"
+          },
+          {
+            "nome": "Recanto Eco-Guaraguaçu",
+            "tag": "FlexBoat & Rio",
+            "desc": "Passeio de FlexBoat pelo Rio Guaraguaçu até o encontro das águas com observação de botos e guarás, Aldeia Karaguatá Poty e Sambaquis (2 a 20 pessoas).",
+            "local": "Estr. Domingos Mesquita Santana, 601 — Guaraguaçu",
+            "horario": "Diariamente, 8h às 22h • Reserva com 24h de antecedência",
+            "extra": "Informações via SMDES: (41) 93500-7978"
+          },
+          {
+            "nome": "Guará Ilhas e Trilhas",
+            "tag": "Ilhas & Trilhas",
+            "desc": "Operadora receptiva especializada em roteiros guiados pelas ilhas, praias preservadas e trilhas ecológicas do litoral.",
+            "local": "Pontal do Paraná — Atendimento receptivo",
+            "telefone": "(41) 99678-4169",
+            "extra": "guarailhasetrilhas@gmail.com"
+          },
+          {
+            "nome": "Agência de Viagens Taborda Tur",
+            "tag": "Agência Local",
+            "desc": "Agência de viagens com suporte a passeios turísticos, traslados e roteiros regionais no litoral paranaense.",
+            "local": "Rua Manoel Marquês, 605 — Praia de Leste",
+            "telefone": "(41) 3458-5893"
+          }
+        ]
+      },
+      {
+        "badge": "Guias & Condutores",
+        "titulo": "Guias de Turismo Credenciados em Pontal do Paraná",
+        "subtitulo": "Profissionais especializados em ecoturismo, trilhas, montanhismo e educação ambiental.",
+        "linkOficial": "https://pontalasuapraia.com.br/guias-de-turismo/",
+        "linkLabel": "Ver lista de guias no portal ↗",
+        "itens": [
+          {
+            "nome": "Litoral Nota Cem — Museu Marinho",
+            "tag": "Ecoturismo & Aventura",
+            "desc": "Condução guiada em trilhas na Ilha do Mel, montanhismo, manguezais e visitas educativas ao Museu Marinho com biólogo e condutores de aventura.",
+            "local": "Av. Beira-Mar, 3015 — Pontal do Sul",
+            "telefone": "(41) 99901-0409",
+            "extra": "litoralnotacem@gmail.com • @litoralnotacem"
+          },
+          {
+            "nome": "Guias Individuais Credenciados (CADASTUR)",
+            "tag": "Diretório Oficial",
+            "desc": "O portal oficial mantém os perfis individuais e contatos diretos dos guias locais credenciados (Carolina Gonçalves, Kalu Camila, Karoline Santos e Nanda) para roteiros personalizados.",
+            "local": "Atendimento em todos os 48 balneários e Ilha do Mel",
+            "extra": "Consulte os perfis no botão acima ou via Turismo: (41) 3455-9631"
+          }
+        ]
+      },
+      {
+        "badge": "Polo Náutico",
+        "titulo": "Marinas e Apoio Náutico em Pontal do Paraná",
+        "subtitulo": "Maior concentração de marinas e garagens náuticas do Sul do Brasil, com acesso direto à Baía de Paranaguá.",
+        "linkOficial": "https://pontalasuapraia.com.br/marinas/",
+        "linkLabel": "Ver todas as marinas ↗",
+        "itens": [
+          {
+            "nome": "Iate Clube Pontal do Sul",
+            "tag": "Marina & Restaurante",
+            "desc": "Estrutura completa de marina com restaurante aberto ao público geral das 9h às 21h.",
+            "local": "Rua da Soja, 502 — Pontal do Sul",
+            "horario": "Marina: 7h30–18h (qua fechado na baixa temporada)",
+            "telefone": "(41) 3455-1141",
+            "extra": "Restaurante: (41) 99758-4147 • secretaria@icps.com.br"
+          },
+          {
+            "nome": "Porto Marina & Pousada Mares do Sul",
+            "tag": "Marina & Hospedagem",
+            "desc": "Complexo náutico integrado à pousada e espaço de lazer à beira da baía, com apoio para embarcações e visitantes.",
+            "local": "Av. Beira-Mar, 88 — Pontal do Sul",
+            "telefone": "(41) 99286-8808",
+            "extra": "contato@marinamaresdosul.com.br"
+          },
+          {
+            "nome": "Marina Tropical",
+            "tag": "Garagem Náutica",
+            "desc": "Guarda de embarcações e estrutura de hospedagem em Pontal do Sul com saída rápida para a Ilha do Mel e ilhas da baía.",
+            "local": "Balneário Pontal do Sul",
+            "telefone": "(41) 3455-3408"
+          },
+          {
+            "nome": "Demais Marinas da Região Náutica",
+            "tag": "Pontal do Sul",
+            "desc": "Inclui Marina Albatroz (Rua dos Iates, s/n), Marina Tâmo a Toa, Marina Central Náutica, Marina Las Palmas, Marina Trevo e Biomar Marina.",
+            "local": "Polo Náutico de Pontal do Sul",
+            "extra": "Endereços completos disponíveis no diretório oficial de marinas"
+          }
+        ]
+      },
+      {
+        "badge": "Onde Dormir",
+        "titulo": "Hotéis, Pousadas e Hostels em Pontal do Paraná",
+        "subtitulo": "Opções de hospedagem entre a Mata Atlântica, os balneários oceânicos e o embarque para a Ilha do Mel.",
+        "linkOficial": "https://pontalasuapraia.com.br/hospedagem/",
+        "linkLabel": "Ver catálogo de hospedagens ↗",
+        "itens": [
+          {
+            "nome": "Mata Atlântica Park Hotel",
+            "tag": "Hotel Fazenda",
+            "desc": "Conceito de hotel fazenda e ecoturismo cercado pela floresta, com estrutura de lazer para famílias.",
+            "local": "Rodovia Alexandra–Matinhos (PR-508), km 12",
+            "telefone": "(41) 99911-6974"
+          },
+          {
+            "nome": "Hotel Morada do Sol",
+            "tag": "Hotel",
+            "desc": "Hotelaria tradicional em localização estratégica próxima ao mar e ao comércio central dos balneários.",
+            "local": "Rodovia PR-412, nº 5495 — Balneário Ipanema",
+            "telefone": "(41) 3457-9154"
+          },
+          {
+            "nome": "Pousada Vila do Mel",
+            "tag": "Pé na Areia • Adultos",
+            "desc": "Pousada pé na areia exclusiva para adultos e pet-friendly, com piscina, espaço gourmet e locação de stand-up paddle.",
+            "local": "Rua Flor de Maio, 3803 — Pontal do Sul",
+            "telefone": "(41) 3455-2283"
+          },
+          {
+            "nome": "Hostel Casa das Samambaias",
+            "tag": "Hostel",
+            "desc": "Hospitalidade acolhedora e econômica com acomodações organizadas próximas ao embarque para a Ilha do Mel.",
+            "local": "Alameda Yolando Pinheiro, 221 — Jardim Marines (Pontal do Sul)",
+            "telefone": "(41) 99246-9110"
+          },
+          {
+            "nome": "Eco Pousada Perequê",
+            "tag": "Pousada Temática",
+            "desc": "Quatro suítes exclusivas com decoração caiçara e de pesca, quiosque iluminado no jardim e vivência com os anfitriões.",
+            "local": "Pontal do Sul (em frente à escultura da Tartaruga)",
+            "horario": "Funcionamento o ano todo • Reserva antecipada"
+          },
+          {
+            "nome": "Pousada Guesthouse Kazapraia",
+            "tag": "Guesthouse",
+            "desc": "Hospedagem intimista próxima à orla com foco em descanso e hospitalidade costeira.",
+            "local": "Rua Niterói, 381 — Balneário Leblon"
+          },
+          {
+            "nome": "Outras Pousadas e Chalés",
+            "tag": "Mais Opções",
+            "desc": "Village Pontal (chalés mobiliados de 2 quartos), Pousada Canadá, Pousada Cantinho da Lilica, Parilla Fenix e Recanto Eco-Guaraguaçu.",
+            "local": "Distribuídas entre Praia de Leste, Ipanema e Pontal do Sul",
+            "extra": "Consulte disponibilidade no portal oficial de hospedagem"
+          }
+        ]
+      }
+    ]
+  },
+  "ajuda": {
+    "emergencia": [
+      {
+        "servico": "Secretaria de Turismo (SMDES) — Pontal a Sua Praia",
+        "detalhe": "Tel.: (41) 3455-9631 | WhatsApp: (41) 93500-7978 • pontalprturismo@gmail.com | @pontalasuapraia",
+        "site": "https://pontalasuapraia.com.br/"
+      },
+      {
+        "servico": "ICMBio — Autorização de Mergulho (Ilhas dos Currais)",
+        "detalhe": "Tel.: (41) 3452-6340 • Desembarque proibido nas ilhas; mergulho somente com autorização"
+      },
+      {
+        "servico": "Pronto Atendimento 24h — Praia de Leste",
+        "detalhe": "Rodovia PR-412 • Urgência médica | PM: 190 | Guarda Municipal: 153 | Bombeiros: 193"
+      }
+    ],
+    "dicas": [
+      "Pontal do Sul oferece o embarque mais rápido para a Ilha do Mel (travessia de 10 a 25 minutos pela ABALINE ou COTRANAUTA).",
+      "A temporada legal do caranguejo-uçá vai de 1º de dezembro a 14 de março, mas durante os períodos de 'andada' (jan/fev) a captura e venda são proibidas.",
+      "Para as Caminhadas na Natureza, acompanhe o calendário em pontaldoparana.caminhadas.info ou pelo e-mail caminhadaspontal@outlook.com.",
+      "Respeite a vegetação de restinga nos acessos à praia: ela protege os 23 km de orla e serve de abrigo à fauna nativa."
+    ]
+  }
+}

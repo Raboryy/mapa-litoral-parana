@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Camada Base — Tipografia, Foco Acessível, Skip Link e Reduced Motion
+   ========================================================================== */
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-forest);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  /* Anel de foco visível e de alto contraste em controles interativos */
+  :where(a, button, select, input, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-ochre);
+    outline-offset: 2px;
+  }
+
+  /* Em fundos claros (creme/branco), o foco usa tinta escura para >= 12:1 */
+  :where(
+    .surface-light a,
+    .surface-light button,
+    .surface-light select,
+    .surface-light [tabindex]
+  ):focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Skip link: oculto visualmente até receber foco via teclado */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-control);
+  background-color: var(--color-ochre);
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  box-shadow: var(--shadow-gravura-ink);
+  font-family: var(--font-nav);
+  font-weight: 800;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Classes tipográficas auxiliares */
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
+}
+
+.font-nav-clean {
+  font-family: var(--font-nav);
+  letter-spacing: -0.01em;
+}
+
+/* Textura sutil de gravura botânica */
+.textura-organica {
+  background-image:
+    radial-gradient(rgba(17, 36, 27, 0.055) 1px, transparent 0),
+    radial-gradient(rgba(247, 242, 231, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position:
+    0 0,
+    12px 12px;
+}
+
+/* Oculta scrollbar mantendo acessibilidade de rolagem horizontal */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animação de entrada suave entre rotas/abas */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view {
+  animation: fadeSlideUp 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respeito integral à preferência de redução de movimento (WCAG 2.2) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+
+  .animate-view {
+    animation: none;
+  }
+}

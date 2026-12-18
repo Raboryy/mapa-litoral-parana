@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Política de referrer obrigatória para o player incorporado do YouTube funcionar sem Erro 153 na Vercel -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Litoral do Paraná — Mapa Interativo dos 7 Municípios</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fraunces (orgânica editorial), Syne (selo/mapa), Space Grotesk (corpo) e Plus Jakarta Sans (navegação limpa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-floresta: #113524;
+      --bg-floresta-escuro: #0B2217;
+      --creme-papel: #F7F2E7;
+      --creme-escuro: #EAE1CE;
+      --tinta-escura: #11241B;
+      --laranja-terra: #F25C05;
+      --amarelo-sol: #F7C318;
+      --lima-mata: #B8D935;
+      --azul-baia: #1D3494;
+      --vermelho-coral: #E62E2D;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--bg-floresta);
+      color: var(--tinta-escura);
+      overflow-x: hidden;
+    }
+
+    .font-organica {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
+    }
+
+    .font-display-syne {
+      font-family: 'Syne', sans-serif;
+    }
+
+    .font-nav-cidade {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Textura sutil de gravura botânica */
+    .textura-organica {
+      background-image:
+        radial-gradient(rgba(17, 36, 27, 0.055) 1px, transparent 0),
+        radial-gradient(rgba(247, 242, 231, 0.045) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Sombra estilo xilogravura (limpa e reta) */
+    .sombra-gravura {
+      box-shadow: 4px 4px 0px #0B2217;
+    }
+
+    .sombra-gravura-clara {
+      box-shadow: 4px 4px 0px #11241B;
+    }
+
+    /* Estilização interativa do Mapa Vetorial SVG */
+    .municipio-group {
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .municipio-path {
+      stroke: #11241B;
+      stroke-width: 2.4;
+      stroke-linejoin: round;
+      transition: filter 0.22s ease, stroke 0.22s ease, stroke-width 0.22s ease, opacity 0.22s ease;
+    }
+
+    .municipio-group:hover,
+    .municipio-group.ativo,
+    .municipio-group:focus-visible {
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    .municipio-group:hover .municipio-path,
+    .municipio-group.ativo .municipio-path,
+    .municipio-group:focus-visible .municipio-path {
+      filter: brightness(1.09) drop-shadow(0px 7px 0px rgba(17, 36, 27, 0.85));
+      stroke: #F7F2E7;
+      stroke-width: 3.4;
+    }
+
+    .mapa-em-foco .municipio-group:not(.ativo):not(:hover) .municipio-path {
+      opacity: 0.68;
+    }
+
+    .marcador-circulo {
+      fill: #F7F2E7;
+      stroke: #11241B;
+      stroke-width: 2.2;
+      pointer-events: none;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .marcador-pulso {
+      fill: none;
+      stroke: #F7C318;
+      stroke-width: 3;
+      opacity: 0;
+      pointer-events: none;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .municipio-group:hover .marcador-circulo,
+    .municipio-group.ativo .marcador-circulo {
+      transform: scale(1.22);
+      fill: #F7C318;
+    }
+
+    .municipio-group.ativo .marcador-pulso {
+      animation: pinPulse 1.5s ease-out infinite;
+    }
+
+    @keyframes pinPulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(1.95);
+        opacity: 0;
+      }
+    }
+
+    .marcador-texto {
+      font-family: 'Syne', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      fill: #11241B;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+
+    /* Botão da lista dos 7 municípios — garante contraste absoluto quando destacado */
+    .item-lista-cidade {
+      background-color: #EFE8D8;
+      color: #11241B;
+      border: 2px solid #11241B;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .item-lista-cidade .item-vocacao {
+      color: rgba(17, 36, 27, 0.72);
+    }
+
+    .item-lista-cidade:hover,
+    .item-lista-cidade.destaque-ativo {
+      background-color: #113524 !important;
+      color: #F7F2E7 !important;
+      transform: translateY(-2px);
+      box-shadow: 3px 3px 0px #F25C05;
+    }
+
+    .item-lista-cidade:hover .item-vocacao,
+    .item-lista-cidade.destaque-ativo .item-vocacao {
+      color: #EAE1CE !important;
+    }
+
+    /* Tooltip desktop (oculto em telas touch/mobile) */
+    #map-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      transform: translate(-50%, -135%);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      opacity: 0;
+    }
+
+    #map-tooltip.visivel {
+      opacity: 1;
+      transform: translate(-50%, -125%);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #map-tooltip {
+        display: none !important;
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-view {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#113524] text-[#11241B] selection:bg-[#F25C05] selection:text-[#F7F2E7]">
+
+  <!-- Tooltip Desktop -->
+  <div id="map-tooltip" class="bg-[#F7F2E7] text-[#11241B] px-3.5 py-2 rounded-xl border-2 border-[#11241B] sombra-gravura-clara flex items-center gap-2.5 text-sm font-bold whitespace-nowrap">
+    <span id="tooltip-dot" class="w-3.5 h-3.5 rounded-full inline-block border-2 border-[#11241B] shrink-0"></span>
+    <span id="tooltip-text" class="font-nav-cidade font-extrabold">1 — Paranaguá</span>
+    <span class="bg-[#F25C05] text-[#F7F2E7] px-2 py-0.5 rounded-lg text-[11px] font-bold">Explorar →</span>
+  </div>
+
+  <!-- Player Flutuante do YouTube (exibido dentro de cada município) -->
+  <aside id="youtube-floating-widget" class="hidden fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 max-w-[calc(100vw-2rem)]" aria-label="Vídeo ilustrativo do município">
+    <!-- Card expandido -->
+    <div id="youtube-card-expanded" class="w-[290px] sm:w-[340px] bg-[#F7F2E7] text-[#11241B] border-2 border-[#11241B] rounded-2xl sombra-gravura-clara overflow-hidden animate-view">
+      <!-- Barra superior com título e botões minimizar / fechar -->
+      <div class="flex items-center justify-between gap-2 px-3 py-2 bg-[#113524] text-[#F7F2E7] border-b-2 border-[#11241B]">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#E62E2D] border border-[#F7F2E7] shrink-0"></span>
+          <span id="youtube-widget-title" class="font-nav-cidade text-xs font-extrabold truncate">Conheça o Litoral</span>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            onclick="minimizarVideoFlutuante(false)"
+            title="Minimizar vídeo"
+            aria-label="Minimizar vídeo"
+            class="w-7 h-7 rounded-lg bg-[#F7F2E7]/15 hover:bg-[#F7C318] hover:text-[#11241B] flex items-center justify-center transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            onclick="minimizarVideoFlutuante(true)"
+            title="Fechar e pausar vídeo"
+            aria-label="Fechar e pausar vídeo"
+            class="w-7 h-7 rounded-lg bg-[#F7F2E7]/15 hover:bg-[#E62E2D] hover:text-[#F7F2E7] flex items-center justify-center transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Área 16:9: miniatura oficial + player incorporado sob demanda -->
+      <div class="relative w-full aspect-video bg-[#0B2217] overflow-hidden">
+        <button
+          id="youtube-poster-btn"
+          type="button"
+          onclick="reproduzirVideoFlutuante()"
+          aria-label="Reproduzir vídeo ilustrativo"
+          class="group absolute inset-0 w-full h-full flex flex-col items-center justify-center focus:outline-none"
+        >
+          <img
+            id="youtube-poster-img"
+            src=""
+            alt="Miniatura do vídeo ilustrativo"
+            class="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
+            onerror="this.src='https://placehold.co/640x360/113524/F7F2E7?text=Litoral+do+Parana'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B2217]/80 via-[#0B2217]/25 to-transparent"></div>
+          <span class="relative z-10 w-14 h-14 rounded-full bg-[#E62E2D] group-hover:bg-[#F25C05] text-[#F7F2E7] border-2 border-[#F7F2E7] shadow-lg flex items-center justify-center transition-transform group-hover:scale-110">
+            <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+          </span>
+          <span id="youtube-poster-caption" class="relative z-10 mt-2 px-2.5 py-0.5 rounded-full bg-[#11241B]/90 text-[#F7F2E7] font-nav-cidade text-[11px] font-bold">
+            Clique para reproduzir
+          </span>
+        </button>
+
+        <iframe
+          id="youtube-floating-iframe"
+          class="hidden absolute inset-0 w-full h-full border-0"
+          src=""
+          title="Vídeo ilustrativo do município"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <!-- Rodapé do card de vídeo -->
+      <div class="px-3 py-2 bg-[#EAE1CE] border-t-2 border-[#11241B] flex items-center justify-between gap-2 text-[11px] font-nav-cidade font-bold">
+        <span class="text-[#113524] truncate">Vídeo ilustrativo</span>
+        <a
+          id="youtube-external-link"
+          href="https://youtu.be/Ed-v9cvx8_k"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#1D3494] hover:text-[#F25C05] underline shrink-0"
+        >
+          Abrir no YouTube ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Pílula minimizada (padrão no celular para não atrapalhar a leitura) -->
+    <button
+      id="youtube-card-minimized"
+      type="button"
+      onclick="expandirVideoFlutuante()"
+      class="hidden items-center gap-2 px-4 py-2.5 rounded-full bg-[#113524] hover:bg-[#F25C05] text-[#F7F2E7] border-2 border-[#F7F2E7] sombra-gravura font-nav-cidade text-xs font-extrabold transition-all"
+    >
+      <span class="w-6 h-6 rounded-full bg-[#E62E2D] border border-[#F7F2E7] flex items-center justify-center shrink-0">
+        <svg class="w-3 h-3 ml-0.5 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"></path>
+        </svg>
+      </span>
+      <span id="youtube-minimized-label">Ver vídeo do destino</span>
+    </button>
+  </aside>
+
+  <!-- Cabeçalho Principal -->
+  <header id="main-header" class="bg-[#113524]/95 backdrop-blur-md border-b-2 border-[#F7F2E7]/15 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <button type="button" onclick="voltarAoMapa()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-[#11241B] bg-[#F7C318] border-2 border-[#11241B] shrink-0 transition-transform group-hover:scale-105">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span class="font-display-syne font-extrabold text-[#F7F2E7] text-sm sm:text-base tracking-tight block leading-tight truncate">
+            Litoral do Paraná
+          </span>
+          <span class="text-[11px] sm:text-xs text-[#B8D935] font-medium block truncate">
+            Mata Atlântica, Baías &amp; Cultura Caiçara
+          </span>
+        </div>
+      </button>
+
+      <button
+        id="btn-header-voltar"
+        type="button"
+        onclick="voltarAoMapa()"
+        class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-nav-cidade font-extrabold text-[#11241B] bg-[#F7C318] hover:bg-[#B8D935] border-2 border-[#11241B] sombra-gravura-clara transition-all shrink-0"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        <span>Mapa</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: PÁGINA INICIAL ("PARA ONDE NÓS IREMOS HOJE?") -->
+  <main id="view-mapa" class="flex-1 flex flex-col justify-center relative overflow-hidden bg-[#113524] textura-organica text-[#F7F2E7] py-6 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-8 animate-view">
+
+    <!-- Formas orgânicas sutis de fundo -->
+    <svg class="pointer-events-none absolute -top-16 -left-20 w-72 h-72 sm:w-96 sm:h-96 text-[#194832] opacity-65" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M42.7,-62.9C55.9,-54.3,67.6,-42.9,74.8,-28.9C82,-14.9,84.7,1.7,80.4,16.5C76.1,31.3,64.8,44.3,51.6,54.8C38.4,65.3,23.3,73.3,7.1,76.4C-9.1,79.5,-26.4,77.7,-41.4,69.5C-56.4,61.3,-69.1,46.7,-75.9,29.8C-82.7,12.9,-83.6,-6.3,-77.2,-23.1C-70.8,-39.9,-57.1,-54.3,-41.7,-62.3C-26.3,-70.3,-9.2,-71.9,3.7,-77C16.6,-82.1,29.5,-71.5,42.7,-62.9Z" transform="translate(100 100)" />
+    </svg>
+    <svg class="pointer-events-none absolute -bottom-20 -right-16 w-80 h-80 sm:w-[26rem] sm:h-[26rem] text-[#F25C05] opacity-15" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M38.1,-57.4C50.2,-49.4,61.3,-39.8,68.6,-27.4C75.9,-15,79.4,0.2,75.8,13.9C72.2,27.6,61.5,39.8,49.4,49.8C37.3,59.8,23.8,67.6,9.1,70.7C-5.6,73.8,-21.5,72.2,-35.4,64.8C-49.3,57.4,-61.2,44.2,-68.2,28.7C-75.2,13.2,-77.3,-4.6,-71.7,-19.8C-66.1,-35,-52.8,-47.6,-38.6,-54.9C-24.4,-62.2,-9.3,-64.2,2.8,-68.1C14.9,-72,26,-65.4,38.1,-57.4Z" transform="translate(100 100)" />
+    </svg>
+
+    <div class="max-w-5xl w-full mx-auto relative z-10 flex flex-col items-center gap-6 sm:gap-8">
+
+      <!-- 1. Título e Chamada Principal (alinhados e legíveis no mobile e desktop) -->
+      <div class="flex flex-col items-center text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F25C05] text-[#F7F2E7] border-2 border-[#11241B] sombra-gravura text-[11px] sm:text-xs font-nav-cidade font-extrabold tracking-wider uppercase mb-4">
+          <span class="w-2 h-2 rounded-full bg-[#F7C318]"></span>
+          7 Territórios Vivos • Paraná
+        </div>
+
+        <h1 class="font-organica text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mb-3.5 text-[#F7F2E7]">
+          Para onde nós <span class="italic text-[#F7C318]">iremos</span> hoje?
+        </h1>
+
+        <p class="text-[#EAE1CE] text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto">
+          Explore o mapa orgânico do Litoral Paranaense. Clique em qualquer território para mergulhar em sua história, sabores caiçaras, trilhas e anfitriões locais.
+        </p>
+      </div>
+
+      <!-- 2. Mapa Interativo Vetorial logo abaixo da chamada -->
+      <div class="w-full max-w-2xl">
+        <div class="w-full bg-[#F7F2E7] text-[#11241B] border-2 border-[#11241B] rounded-3xl sombra-gravura overflow-hidden">
+
+          <!-- Barra superior do cartão do mapa -->
+          <div class="px-4 sm:px-6 pt-4 pb-3 flex items-center justify-between gap-2 border-b-2 border-[#11241B]/10">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#113524] text-[#F7F2E7] font-nav-cidade text-[11px] sm:text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-[#B8D935]"></span>
+              Mapa Interativo • Serra &amp; Mar
+            </span>
+            <span class="text-[11px] sm:text-xs font-nav-cidade font-bold text-[#113524]/80">
+              <span class="sm:hidden">Toque em uma cidade</span>
+              <span class="hidden sm:inline">Passe o mouse ou clique</span>
+            </span>
+          </div>
+
+          <!-- Canvas do SVG com oceano costeiro e referências geográficas -->
+          <div class="relative px-2 sm:px-6 py-4 bg-gradient-to-br from-[#EDF5EE] via-[#E5F2F2] to-[#CFE9EC] select-none">
+            <div class="w-full max-w-[500px] mx-auto">
+              <svg id="mapa-litoral-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 750" class="w-full h-auto block overflow-visible">
+                <defs>
+                  <!-- Padrão sutil de ondas costeiras -->
+                  <pattern id="ondas-oceano" width="60" height="28" patternUnits="userSpaceOnUse">
+                    <path d="M 0 14 Q 15 8 30 14 T 60 14" fill="none" stroke="#1D3494" stroke-opacity="0.08" stroke-width="1.6" />
+                  </pattern>
+                </defs>
+
+                <!-- Fundo sutil do mar -->
+                <rect x="0" y="0" width="700" height="750" fill="url(#ondas-oceano)" rx="18" />
+
+                <!-- Rótulos cartográficos -->
+                <text x="580" y="540" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="800" fill="#1D3494" fill-opacity="0.32" text-anchor="middle" letter-spacing="2.5">OCEANO</text>
+                <text x="580" y="558" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="800" fill="#1D3494" fill-opacity="0.32" text-anchor="middle" letter-spacing="2.5">ATLÂNTICO</text>
+                <text x="64" y="210" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="800" fill="#113524" fill-opacity="0.36" text-anchor="middle" letter-spacing="2" transform="rotate(-72 64 210)">SERRA DO MAR</text>
+
+                <!-- Rosa dos Ventos minimalista -->
+                <g transform="translate(595, 650)" opacity="0.42" fill="#113524">
+                  <circle cx="0" cy="0" r="24" fill="none" stroke="#113524" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <polygon points="0,-20 5,-4 0,-8 -5,-4" />
+                  <polygon points="0,20 4,4 0,8 -4,4" opacity="0.45" />
+                  <polygon points="20,0 4,4 8,0 4,-4" opacity="0.45" />
+                  <polygon points="-20,0 -4,4 -8,0 -4,-4" opacity="0.45" />
+                  <text x="0" y="-27" font-family="'Syne', sans-serif" font-size="10" font-weight="800" text-anchor="middle">N</text>
+                </g>
+
+                <!-- 7 - GUARAQUEÇABA (#1B5E3A) -->
+                <g class="municipio-group" tabindex="0" role="button" data-id="7" data-slug="guaraquecaba" data-nome="7 — Guaraqueçaba" data-cor="#1B5E3A" aria-label="7 - Guaraqueçaba">
+                  <path class="municipio-path" fill="#1B5E3A" d="
+                    M 375,20 L 392,28 L 405,22 L 420,42 L 442,48 L 455,75 L 478,88 L 495,120 
+                    L 515,132 L 512,158 L 538,165 L 542,195 L 568,215 L 615,232 L 642,238 
+                    L 622,265 L 592,285 L 565,325 L 542,338 L 535,365 L 502,388 L 485,405 
+                    L 468,395 L 475,372 L 455,358 L 448,378 L 432,372 L 438,342 L 420,335 
+                    L 405,348 L 398,325 L 382,318 L 372,335 L 358,315 L 342,320 L 330,305 
+                    L 315,295 L 295,282 L 285,260 L 265,245 L 262,215 L 275,185 L 295,165 
+                    L 315,135 L 335,105 L 352,75 L 362,42 Z" />
+                  <path class="municipio-path" fill="#1B5E3A" d="
+                    M 495,395 L 525,382 L 538,395 L 518,415 L 492,412 Z
+                    M 455,398 L 482,392 L 488,418 L 462,422 Z" />
+                  <circle class="marcador-pulso" cx="445" cy="195" r="15" />
+                  <circle class="marcador-circulo" cx="445" cy="195" r="15" />
+                  <text class="marcador-texto" x="445" y="195">7</text>
+                </g>
+
+                <!-- 6 - ANTONINA (#F7C318) -->
+                <g class="municipio-group" tabindex="0" role="button" data-id="6" data-slug="antonina" data-nome="6 — Antonina" data-cor="#F7C318" aria-label="6 - Antonina">
+                  <path class="municipio-path" fill="#F7C318" d="
+                    M 218,145 L 245,148 L 262,162 L 262,195 L 265,245 L 285,260 L 295,282 
+                    L 315,295 L 325,315 L 302,328 L 282,322 L 268,342 L 252,338 L 242,358 
+                    L 255,375 L 248,398 L 235,405 L 218,388 L 195,375 L 182,345 L 165,320 
+                    L 155,285 L 168,245 L 172,205 L 195,175 Z" />
+                  <circle class="marcador-pulso" cx="242" cy="265" r="15" />
+                  <circle class="marcador-circulo" cx="242" cy="265" r="15" />
+                  <text class="marcador-texto" x="242" y="265">6</text>
+                </g>
+
+                <!-- 5 - MORRETES (#B8D935) -->
+                <g class="municipio-group" tabindex="0" role="button" data-id="5" data-slug="morretes" data-nome="5 — Morretes" data-cor="#B8D935" aria-label="5 - Morretes">
+                  <path class="municipio-path" fill="#B8D935" d="
+                    M 155,285 L 165,320 L 182,345 L 195,375 L 218,388 L 235,405 L 242,422 
+                    L 232,455 L 228,488 L 222,512 L 195,518 L 162,522 L 135,535 L 105,552 
+                    L 85,565 L 82,535 L 95,495 L 92,455 L 108,415 L 118,365 L 132,320 Z" />
+                  <circle class="marcador-pulso" cx="172" cy="445" r="15" />
+                  <circle class="marcador-circulo" cx="172" cy="445" r="15" />
+                  <text class="marcador-texto" x="172" y="445">5</text>
+                </g>
+
+                <!-- 1 - PARANAGUÁ (#1D3494) -->
+                <g class="municipio-group" tabindex="0" role="button" data-id="1" data-slug="paranagua" data-nome="1 — Paranaguá" data-cor="#1D3494" aria-label="1 - Paranaguá">
+                  <path class="municipio-path" fill="#1D3494" d="
+                    M 242,422 L 268,418 L 295,428 L 318,422 L 338,432 L 352,418 L 372,428 
+                    L 365,452 L 378,468 L 372,488 L 352,495 L 348,515 L 332,522 L 322,542 
+                    L 312,568 L 298,582 L 282,565 L 272,535 L 252,518 L 222,512 L 228,488 
+                    L 232,455 Z" />
+                  <path class="municipio-path" fill="#1D3494" d="
+                    M 262,385 L 285,365 L 318,358 L 358,355 L 385,362 L 378,382 L 342,388 
+                    L 305,392 L 272,402 Z
+                    M 392,352 L 415,358 L 422,382 L 398,388 L 388,372 Z" />
+                  <path class="municipio-path" fill="#1D3494" d="
+                    M 442,462 L 468,465 L 488,482 L 482,502 L 462,498 L 445,485 Z" />
+                  <circle class="marcador-pulso" cx="308" cy="488" r="15" />
+                  <circle class="marcador-circulo" cx="308" cy="488" r="15" />
+                  <text class="marcador-texto" x="308" y="488">1</text>
+                </g>
+
+                <!-- 4 - PONTAL DO PARANÁ (#F25C05) -->
+                <g class="municipio-group" tabindex="0" role="button" data-id="4" data-slug="pontal-do-parana" data-nome="4 — Pontal do Paraná" data-cor="#F25C05" aria-label="4 - Pontal do Paraná">
+                  <path class="municipio-path" fill="#F25C05" d="
+                    M 378,468 L 402,458 L 425,452 L 435,468 L 432,495 L 412,518 L 388,542 
+                    L 365,565 L 342,575 L 325,565 L 332,542 L 348,515 L 352,495 L 372,488 Z" />
+                  <circle class="marcador-pulso" cx="388" cy="512" r="15" />
+                  <circle class="marcador-circulo" cx="388" cy="512" r="15" />
+                  <text class="marcador-texto" x="388" y="512">4</text>
+                </g>
+
+                <!-- 3 - MATINHOS (#E62E2D) -->
+                <g class="municipio-group" tabindex="0" role="button" data-id="3" data-slug="matinhos" data-nome="3 — Matinhos" data-cor="#E62E2D" aria-label="3 - Matinhos">
+                  <path class="municipio-path" fill="#E62E2D" d="
+                    M 282,565 L 298,582 L 312,568 L 325,565 L 342,575 L 365,565 L 348,595 
+                    L 332,622 L 318,645 L 298,642 L 295,618 L 282,598 Z" />
+                  <circle class="marcador-pulso" cx="318" cy="605" r="15" />
+                  <circle class="marcador-circulo" cx="318" cy="605" r="15" />
+                  <text class="marcador-texto" x="318" y="605">3</text>
+                </g>
+
+                <!-- 2 - GUARATUBA (#59162B) -->
+                <g class="municipio-group" tabindex="0" role="button" data-id="2" data-slug="guaratuba" data-nome="2 — Guaratuba" data-cor="#59162B" aria-label="2 - Guaratuba">
+                  <path class="municipio-path" fill="#59162B" d="
+                    M 105,552 L 135,535 L 162,522 L 195,518 L 222,512 L 252,518 L 272,535 
+                    L 282,565 L 282,598 L 295,618 L 298,642 L 318,645 L 312,675 L 302,705 
+                    L 288,732 L 268,728 L 258,708 L 245,728 L 195,732 L 135,732 L 85,732 
+                    L 75,705 L 82,665 L 98,642 L 125,638 L 148,628 L 122,612 L 98,592 Z" />
+                  <circle class="marcador-pulso" cx="195" cy="645" r="15" />
+                  <circle class="marcador-circulo" cx="195" cy="645" r="15" />
+                  <text class="marcador-texto" x="195" y="645">2</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Painel de Destaque Interativo acoplado ao mapa (ideal para toque no celular) -->
+          <div id="spotlight-bar" class="px-4 sm:px-6 py-4 bg-[#EAE1CE] border-t-2 border-[#11241B] flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+            <div class="flex items-start sm:items-center gap-3 min-w-0">
+              <span
+                id="spotlight-badge"
+                class="w-10 h-10 rounded-xl flex items-center justify-center font-display-syne font-extrabold text-sm shrink-0 border-2 border-[#11241B]"
+                style="background-color: #F25C05; color: #F7F2E7;"
+              >
+                4
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 id="spotlight-nome" class="font-nav-cidade font-extrabold text-base sm:text-lg text-[#11241B] leading-tight">
+                    Pontal do Paraná
+                  </h2>
+                  <span id="spotlight-vocacao" class="text-[11px] font-nav-cidade font-bold px-2 py-0.5 rounded-md bg-[#F7F2E7] text-[#113524] border border-[#11241B]/25">
+                    48 Balneários, Náutico &amp; Ecoturismo
+                  </span>
+                </div>
+                <p id="spotlight-desc" class="text-xs sm:text-sm text-[#11241B]/80 mt-0.5 line-clamp-2">
+                  23 km de praias com 100% de balneabilidade excelente, esculturas turísticas e travessia rápida para a Ilha do Mel.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="navegarDestaque(-1)"
+                aria-label="Município anterior"
+                class="w-10 h-10 rounded-xl bg-[#F7F2E7] hover:bg-[#F7C318] text-[#11241B] border-2 border-[#11241B] flex items-center justify-center transition-colors shrink-0"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                onclick="navegarDestaque(1)"
+                aria-label="Próximo município"
+                class="w-10 h-10 rounded-xl bg-[#F7F2E7] hover:bg-[#F7C318] text-[#11241B] border-2 border-[#11241B] flex items-center justify-center transition-colors shrink-0"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              <button
+                id="spotlight-cta"
+                type="button"
+                onclick="abrirCidadeDestacada()"
+                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-xl bg-[#113524] hover:bg-[#F25C05] text-[#F7F2E7] border-2 border-[#11241B] sombra-gravura-clara font-nav-cidade text-xs sm:text-sm font-extrabold transition-colors whitespace-nowrap"
+              >
+                <span>Explorar</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Lista dos 7 Municípios posicionada abaixo do mapa -->
+      <div class="w-full bg-[#F7F2E7] text-[#11241B] border-2 border-[#11241B] rounded-3xl p-4 sm:p-6 sombra-gravura">
+        <div class="flex items-center justify-between gap-2 mb-4 px-1">
+          <span class="font-nav-cidade text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#113524]">
+            Escolha seu Destino
+          </span>
+          <span class="font-nav-cidade text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#B8D935] text-[#11241B] border border-[#11241B]">
+            7 municípios
+          </span>
+        </div>
+        <ul id="lista-cidades" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <!-- Preenchido via JS -->
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- VIEW 2: PÁGINA INTERNA DO MUNICÍPIO -->
+  <section id="view-cidade" class="hidden flex-1 bg-[#F7F2E7] textura-organica text-[#11241B] pb-20 animate-view">
+
+    <!-- Hero Banner do Município -->
+    <div id="cidade-banner" class="relative overflow-hidden border-b-4 border-[#11241B] transition-colors duration-300" style="background-color: #1D3494; color: #F7F2E7;">
+      <svg class="pointer-events-none absolute -right-24 -bottom-24 w-96 h-96 opacity-15 text-black" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,73.1,42.2C64.8,55.2,53.8,66.6,40.5,74.3C27.2,82,11.6,86,-3.2,91.5C-18,97,-32,104,-44.6,98.6C-57.2,93.2,-68.4,75.4,-76.3,58.8C-84.2,42.2,-88.8,26.8,-90.1,11.1C-91.4,-4.6,-89.4,-20.6,-82.3,-34.4C-75.2,-48.2,-63,-59.8,-49.1,-67.1C-35.2,-74.4,-19.6,-77.4,-3.1,-72C13.4,-66.6,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 relative z-10">
+
+        <!-- Navegação Superior: Voltar + Seletor Limpo (Dropdown no Mobile / Pílulas no Desktop) -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6 sm:mb-8">
+          <div class="flex items-center justify-between gap-2.5 w-full md:w-auto">
+            <button
+              type="button"
+              onclick="voltarAoMapa()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F7F2E7] hover:bg-[#F7C318] text-[#11241B] border-2 border-[#11241B] sombra-gravura-clara font-nav-cidade font-extrabold text-xs sm:text-sm transition-colors shrink-0"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+              </svg>
+              <span>Voltar ao Mapa</span>
+            </button>
+
+            <!-- Dropdown limpo para trocar de cidade no celular -->
+            <div class="relative flex-1 max-w-[215px] md:hidden">
+              <label for="mobile-city-select" class="sr-only">Trocar município</label>
+              <select
+                id="mobile-city-select"
+                onchange="abrirCidade(this.value)"
+                class="w-full appearance-none px-3.5 py-2 pr-8 rounded-xl bg-[#F7F2E7] text-[#11241B] border-2 border-[#11241B] sombra-gravura-clara font-nav-cidade font-extrabold text-xs focus:outline-none focus:ring-2 focus:ring-[#F7C318]"
+              >
+                <!-- Preenchido via JS -->
+              </select>
+              <svg class="w-4 h-4 text-[#11241B] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Seletor horizontal limpo apenas em telas maiores (md+) -->
+          <div id="desktop-nav-cidades" class="hidden md:flex items-center gap-1.5 flex-wrap justify-end">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7F2E7] text-[#11241B] border-2 border-[#11241B] font-nav-cidade text-[11px] font-extrabold uppercase tracking-wider mb-3">
+              <span>Território Nº <span id="cidade-numero">1</span></span>
+              <span>•</span>
+              <span>Litoral do Paraná</span>
+            </div>
+
+            <h1 id="cidade-titulo" class="font-organica text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-2.5 leading-tight">
+              Paranaguá
+            </h1>
+
+            <p id="cidade-subtitulo" class="text-sm sm:text-lg font-medium max-w-2xl leading-relaxed opacity-95">
+              Subtítulo do município.
+            </p>
+
+            <!-- Grade 2x2 simétrica no celular / 4 colunas no desktop -->
+            <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+              <div class="px-3.5 py-2.5 rounded-xl bg-[#F7F2E7] text-[#11241B] border-2 border-[#11241B]">
+                <span class="text-[#113524]/70 block text-[10px] font-nav-cidade font-bold uppercase tracking-wider">Fundação</span>
+                <strong id="cidade-fundacao" class="font-nav-cidade font-extrabold text-xs sm:text-sm block mt-0.5">1648</strong>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-xl bg-[#F7F2E7] text-[#11241B] border-2 border-[#11241B]">
+                <span class="text-[#113524]/70 block text-[10px] font-nav-cidade font-bold uppercase tracking-wider">Área Territorial</span>
+                <strong id="cidade-area" class="font-nav-cidade font-extrabold text-xs sm:text-sm block mt-0.5">826,6 km²</strong>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-xl bg-[#F7F2E7] text-[#11241B] border-2 border-[#11241B]">
+                <span class="text-[#113524]/70 block text-[10px] font-nav-cidade font-bold uppercase tracking-wider">População</span>
+                <strong id="cidade-populacao" class="font-nav-cidade font-extrabold text-xs sm:text-sm block mt-0.5">145.829 hab.</strong>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-xl bg-[#F7F2E7] text-[#11241B] border-2 border-[#11241B]">
+                <span class="text-[#113524]/70 block text-[10px] font-nav-cidade font-bold uppercase tracking-wider">Acesso Principal</span>
+                <strong id="cidade-acesso" class="font-nav-cidade font-extrabold text-xs sm:text-sm block mt-0.5">BR-277</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini-mapa de localização (Desktop) -->
+          <div class="hidden lg:flex lg:col-span-4 justify-end">
+            <div class="bg-[#F7F2E7] text-[#11241B] border-2 border-[#11241B] rounded-2xl p-4 w-52 text-center sombra-gravura-clara">
+              <span class="font-nav-cidade text-[11px] font-extrabold uppercase tracking-wider text-[#113524] block mb-2">Localização</span>
+              <div id="mini-mapa-container" class="w-36 mx-auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de Abas Temáticas (fixa ao rolar, fácil de tocar no celular) -->
+    <div class="bg-[#EAE1CE] border-b-2 border-[#11241B] sticky top-16 z-30">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <nav id="tabs-navigation" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-3" aria-label="Seções do município">
+          <!-- Renderizado via JS -->
+        </nav>
+      </div>
+    </div>
+
+    <!-- Conteúdo Dinâmico da Aba Selecionada -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+      <div id="tab-content-container" class="animate-view">
+        <!-- Renderizado via JS -->
+      </div>
+
+      <!-- Navegação Anterior / Próximo Município no fim da página -->
+      <div class="mt-12 pt-6 border-t-2 border-[#11241B]/15 flex items-center justify-between gap-3">
+        <button
+          id="btn-prev-cidade"
+          type="button"
+          class="flex-1 sm:flex-initial inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white hover:bg-[#F7C318] text-[#11241B] border-2 border-[#11241B] sombra-gravura-clara font-nav-cidade transition-colors text-left"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold uppercase text-[#113524]/70">Anterior</span>
+            <strong id="prev-cidade-nome" class="block text-xs sm:text-sm font-extrabold truncate">Guaraqueçaba</strong>
+          </div>
+        </button>
+
+        <button
+          id="btn-next-cidade"
+          type="button"
+          class="flex-1 sm:flex-initial inline-flex items-center justify-end gap-2.5 px-4 py-3 rounded-2xl bg-white hover:bg-[#F7C318] text-[#11241B] border-2 border-[#11241B] sombra-gravura-clara font-nav-cidade transition-colors text-right"
+        >
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold uppercase text-[#113524]/70">Próximo</span>
+            <strong id="next-cidade-nome" class="block text-xs sm:text-sm font-extrabold truncate">Guaratuba</strong>
+          </div>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Rodapé com Créditos "Criado por: Cataia Studio" -->
+  <footer class="bg-[#0B2217] border-t-4 border-[#11241B] text-[#F7F2E7] py-8 px-4 sm:px-6 lg:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <p class="font-display-syne font-extrabold text-sm tracking-tight text-[#F7F2E7]">
+          Litoral do Paraná — Mapa Interativo
+        </p>
+        <p class="text-xs text-[#EAE1CE]/75 mt-1">
+          Os 7 municípios da Mata Atlântica, serra e mar paranaense.
+        </p>
+      </div>
+
+      <!-- Selo "Criado por: Cataia Studio" -->
+      <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-4 bg-[#F7F2E7] text-[#11241B] px-5 py-3 rounded-2xl border-2 border-[#11241B] sombra-gravura">
+        <span class="font-nav-cidade text-xs font-extrabold uppercase tracking-wider text-[#113524]/80 whitespace-nowrap">
+          Criado por:
+        </span>
+
+        <div class="flex items-center">
+          <!-- Carrega logo-cataia-studio.svg ou logo-cataia-studio.png se existirem na pasta; senão exibe a versão vetorial embutida -->
+          <img
+            src="logo-cataia-studio.svg"
+            alt="Cataia Studio"
+            class="h-9 sm:h-11 w-auto object-contain select-none"
+            onerror="if(!this.dataset.tryPng){this.dataset.tryPng='1';this.src='logo-cataia-studio.png';}else{this.style.display='none';document.getElementById('logo-cataia-fallback').classList.remove('hidden');}"
+          />
+
+          <!-- Fallback vetorial em caminhos (estilo fonte Kare + folhas cataia) -->
+          <svg
+            id="logo-cataia-fallback"
+            class="hidden h-9 sm:h-11 w-auto select-none"
+            viewBox="0 0 676 120"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Logo Cataia Studio"
+          >
+            <defs>
+              <mask id="cataia-kare-mask">
+                <rect width="676" height="120" fill="#ffffff" />
+                <path transform="translate(56,0)" d="M 38,40 C 22,43 19,58 28,67 C 31,70 35,71 39,71 L 51,71 L 51,75 L 39,75 C 30,75 25,82 26,91 C 27,99 32,104 39,107 C 26,106 16,96 16,73 C 16,51 26,40 38,40 Z" fill="#000000" />
+                <g transform="translate(111,0)">
+                  <path d="M -1,66 C 14,66 25,60 25,51 C 25,45 21,42 17,40 C 26,41 33,47 33,56 C 33,63 29,67 21,69 L -1,69 Z" fill="#000000" />
+                  <path d="M 32,71 C 24,72 19,80 20,90 C 21,98 25,103 30,103 C 34,103 36,100 35,96 C 34,93 31,92 31,87 C 31,81 32,75 32,71 Z" fill="#000000" />
+                </g>
+                <path transform="translate(166,0)" d="M 11,40 C 21,41 26,48 26,55 C 26,62 20,67 11,67 L 11,64 C 17,62 19,57 19,52 C 19,46 16,42 11,40 Z" fill="#000000" />
+                <g transform="translate(213,0)">
+                  <path d="M -1,66 C 14,66 25,60 25,51 C 25,45 21,42 17,40 C 26,41 33,47 33,56 C 33,63 29,67 21,69 L -1,69 Z" fill="#000000" />
+                  <path d="M 32,71 C 24,72 19,80 20,90 C 21,98 25,103 30,103 C 34,103 36,100 35,96 C 34,93 31,92 31,87 C 31,81 32,75 32,71 Z" fill="#000000" />
+                </g>
+                <g transform="translate(297,0)">
+                  <path d="M -1,66 C 14,66 25,60 25,51 C 25,45 21,42 17,40 C 26,41 33,47 33,56 C 33,63 29,67 21,69 L -1,69 Z" fill="#000000" />
+                  <path d="M 32,71 C 24,72 19,80 20,90 C 21,98 25,103 30,103 C 34,103 36,100 35,96 C 34,93 31,92 31,87 C 31,81 32,75 32,71 Z" fill="#000000" />
+                </g>
+                <path transform="translate(353,0)" d="M 37,39 C 29,44 28,54 32,63 C 37,74 37,86 32,96 C 27,103 20,106 14,107 C 21,101 25,95 26,86 C 27,77 24,70 21,62 C 18,53 22,43 37,39 Z" fill="#000000" />
+                <path transform="translate(408,0)" d="M 11,40 C 21,41 26,48 26,55 C 26,62 20,67 11,67 L 11,64 C 17,62 19,57 19,52 C 19,46 16,42 11,40 Z" fill="#000000" />
+                <g transform="translate(515,0)">
+                  <path d="M 22,41 C 31,42 36,51 36,62 C 36,73 31,81 22,82 Z" fill="#000000" />
+                  <path d="M 22,88 L 25,109 L 19,109 Z" fill="#000000" />
+                </g>
+                <path transform="translate(602,0)" d="M 26,41 L 26,68 C 28,67 31,67 34,69 C 39,72 39,79 34,83 C 29,87 21,85 16,78 C 12,71 12,59 16,51 C 19,45 22,42 26,41 Z" fill="#000000" />
+              </mask>
+            </defs>
+
+            <path d="M 52,58 C 44,41 44,24 47,10 C 61,19 72,33 76,50 Z" fill="#324A37" />
+            <g mask="url(#cataia-kare-mask)">
+              <g fill="#D4AF7E">
+                <path transform="translate(56,0)" d="M 50,38 L 30,38 C 10,38 0,53 0,73 C 0,93 10,108 30,108 L 50,108 L 50,77 L 35,77 C 29,77 27,75 27,72 C 27,69 29,67 35,67 L 50,67 Z" />
+                <path transform="translate(111,0)" d="M 3,38 L 27,38 C 42,38 50,48 50,64 L 50,108 L 22,108 C 7,108 0,98 0,87 C 0,74 9,67 25,67 L 32,67 L 32,63 L 3,66 Z" />
+                <path transform="translate(166,0)" d="M 0,38 L 44,38 L 44,66 L 33,66 L 33,108 L 11,108 L 11,66 L 0,66 Z" />
+                <path transform="translate(213,0)" d="M 3,38 L 27,38 C 42,38 50,48 50,64 L 50,108 L 22,108 C 7,108 0,98 0,87 C 0,74 9,67 25,67 L 32,67 L 32,63 L 3,66 Z" />
+                <rect x="268" y="38" width="24" height="70" />
+                <path transform="translate(297,0)" d="M 3,38 L 27,38 C 42,38 50,48 50,64 L 50,108 L 22,108 C 7,108 0,98 0,87 C 0,74 9,67 25,67 L 32,67 L 32,63 L 3,66 Z" />
+              </g>
+              <g fill="#3F6C45">
+                <path transform="translate(353,0)" d="M 22,38 L 50,38 L 50,66 L 37,66 C 45,71 50,78 50,88 C 50,101 41,108 26,108 L 0,108 L 0,79 L 15,79 C 7,74 0,67 0,56 C 0,45 9,38 22,38 Z" />
+                <path transform="translate(408,0)" d="M 0,38 L 44,38 L 44,66 L 33,66 L 33,108 L 11,108 L 11,66 L 0,66 Z" />
+                <path transform="translate(457,0)" d="M 0,38 L 20,38 L 20,74 C 20,81 23,84 26,84 C 29,84 32,81 32,74 L 32,38 L 52,38 L 52,108 L 38,108 L 38,94 C 36,102 31,108 21,108 C 9,108 0,101 0,82 Z" />
+                <path transform="translate(515,0)" d="M 0,38 L 24,38 C 43,38 52,53 52,73 C 52,93 43,108 24,108 L 0,108 Z" />
+                <rect x="573" y="38" width="24" height="70" />
+                <ellipse cx="632" cy="73" rx="30" ry="35" />
+              </g>
+            </g>
+            <path d="M 76,82 C 50,86 30,72 18,36 C 44,34 65,47 76,82 Z" fill="#3F6C45" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       CONFIGURAÇÃO DAS 5 ABAS TEMÁTICAS
+    ========================================================================= */
+    const ABAS_CONFIG = [
+      { id: 'historia', label: 'História', icone: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
+      { id: 'comer', label: 'O que Comer', icone: 'M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z' },
+      { id: 'fazer', label: 'O que Fazer', icone: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
+      { id: 'guias', label: 'Guias e Anfitriões', icone: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z' },
+      { id: 'ajuda', label: 'Informações e Ajuda', icone: 'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' }
+    ];
+
+    /* =========================================================================
+       BASE COMPLETA DOS 7 MUNICÍPIOS (COM DADOS OFICIAIS DE PONTAL A SUA PRAIA
+       E OS 7 VÍDEOS ILUSTRATIVOS DO YOUTUBE)
+    ========================================================================= */
+    const MUNICIPIOS = [
+      {
+        id: "1",
+        slug: "paranagua",
+        nome: "Paranaguá",
+        cor: "#1D3494",
+        textoClaro: true,
+        subtitulo: "Berço da civilização paranaense, centro histórico colonial e portal para a Ilha do Mel.",
+        fundacao: "29/07/1648",
+        area: "826,67 km²",
+        populacao: "145.829 hab.",
+        vocacao: "Portuária, Histórica e Ilhas",
+        acesso: "BR-277 e Ferrovia",
+        videoYoutube: {
+          id: "uM36Qbw83HA",
+          titulo: "Conheça Paranaguá",
+          labelMinimizado: "Ver vídeo de Paranaguá"
+        },
+        historia: {
+          resumo: "Fundada oficialmente em 29 de julho de 1648, Paranaguá é o município-mãe do Paraná. Antes mesmo da chegada dos colonizadores portugueses, suas baías e ilhas eram habitadas pelos povos sambaquieiros e indígenas Carijós. O ciclo do ouro de aluvião no século XVII e, posteriormente, a exportação de erva-mate e café transformaram a cidade no principal entreposto marítimo do sul do Brasil.",
+          marcos: [
+            { ano: "1550–1648", titulo: "Ocupação Inicial e Pelourinho", desc: "Estabelecimento dos primeiros núcleos na Ilha da Cotinga e elevação à categoria de Vila em 1648." },
+            { ano: "1755", titulo: "Colégio dos Jesuítas", desc: "Construção do prédio colonial que hoje abriga o Museu de Arqueologia e Etnologia (MAE/UFPR)." },
+            { ano: "1885", titulo: "Estrada de Ferro Paranaguá–Curitiba", desc: "Inauguração da obra-prima da engenharia que conectou o porto ao planalto paranaense." },
+            { ano: "1935", titulo: "Porto Organizado Dom Pedro II", desc: "Modernização portuária que consolidou Paranaguá como grande porto brasileiro." }
+          ]
+        },
+        comer: [
+          { prato: "Cambira Tradicional", onde: "Mercado Municipal e Ilha dos Valadares", desc: "Peixe (geralmente tainha) salgado e defumado artesanalmente, cozido com banana-da-terra e servido com pirão." },
+          { prato: "Barreado Caiçara", onde: "Restaurantes da Rua da Praia", desc: "Carne bovina cozida lentamente em panela de barro vedada, acompanhada de farinha de mandioca e banana." },
+          { prato: "Pastel de Camarão & Caldo de Cana", onde: "Mercado do Café (Centro Histórico)", desc: "Clássico da gastronomia popular parnanguara no prédio histórico às margens do Rio Itiberê." },
+          { prato: "Frutos do Mar da Baía", onde: "Nova Brasília e Encantadas (Ilha do Mel)", desc: "Moquecas, camarões empanados e ostras frescas colhidas nas comunidades pesqueiras." }
+        ],
+        fazer: [
+          { titulo: "Ilha do Mel (Encantadas e Nova Brasília)", tipo: "Natureza & Praias", desc: "Trilhas ecológicas sem carros, Farol das Conchas, Gruta das Encantadas e Fortaleza de N. Sra. dos Prazeres." },
+          { titulo: "Centro Histórico & Rua da Praia", tipo: "Cultura & Arquitetura", desc: "Casarões coloniais, Igreja de São Benedito, Fonte da Fontinha e Museu de Arqueologia (MAE/UFPR)." },
+          { titulo: "Ilha dos Valadares & Fandango", tipo: "Cultura Viva", desc: "Travessia sobre o Rio Itiberê para conhecer os mestres do Fandango Caiçara e luthiers de rabeca." },
+          { titulo: "Passeio Náutico pela Baía de Paranaguá", tipo: "Ecoturismo", desc: "Roteiro de barco contornando a Ilha da Cotinga, manguezais e avistamento de botos-cinza." }
+        ],
+        guias: [
+          { nome: "Associação de Condutores da Ilha do Mel", especialidade: "Trilhas históricas, Fortaleza e observação de aves", contato: "Posto de Informações — Trapiche de Brasília", idiomas: "Português, Inglês e Espanhol" },
+          { nome: "Barqueiros da Rua da Praia (ABARPAR)", especialidade: "Travessias para Ilha do Mel, Ilha da Cotinga e Superagui", contato: "Trapiche Municipal — Centro Histórico", idiomas: "Português" },
+          { nome: "Coletivo Cultural Fandango Vivo", especialidade: "Vivências musicais, oficinas de rabeca e bailes tradicionais", contato: "Ilha dos Valadares — Praça Cyro Abalém", idiomas: "Português" }
+        ],
+        ajuda: {
+          emergencia: [
+            { servico: "Hospital Regional do Litoral", detalhe: "Rua Presciliano Corrêa, s/n — Centro • Atendimento 24h" },
+            { servico: "Polícia Militar / Guarda Civil", detalhe: "Emergência: 190 | Guarda Municipal: 153" },
+            { servico: "Capitania dos Portos do Paraná", detalhe: "Rua Benjamim Constant, 707 • Emergência Náutica: 185" }
+          ],
+          dicas: [
+            "O embarque para a Ilha do Mel por Paranaguá parte do trapiche na Rua da Praia (travessia de ~1h30) ou via Pontal do Sul (10 a 25 min).",
+            "Na Ilha do Mel não circulam veículos motorizados; leve calçados confortáveis e lanterna para caminhadas noturnas.",
+            "Estacionamentos credenciados funcionam 24h próximos ao terminal de embarque no Centro Histórico."
+          ]
+        }
+      },
+      {
+        id: "2",
+        slug: "guaratuba",
+        nome: "Guaratuba",
+        cor: "#59162B",
+        textoClaro: true,
+        subtitulo: "Praias oceânicas extensas, baía navegável e tradição histórica na divisa com Santa Catarina.",
+        fundacao: "29/04/1771",
+        area: "1.326,67 km²",
+        populacao: "42.062 hab.",
+        vocacao: "Veraneio, Pesca e Baía",
+        acesso: "PR-412 e Ferry-Boat",
+        videoYoutube: {
+          id: "Azayrg8BUpA",
+          titulo: "Conheça Guaratuba",
+          labelMinimizado: "Ver vídeo de Guaratuba"
+        },
+        historia: {
+          resumo: "A Vila de São Luís de Guaratuba da Marinha foi fundada em 1771 por determinação do Morgado de Mateus, governador da Capitania de São Paulo, com objetivo estratégico de povoar e proteger o litoral sul. Seu nome em tupi-guarani significa 'muitos guarás', ave de plumagem vermelha típica da baía.",
+          marcos: [
+            { ano: "1768", titulo: "Igreja Matriz de N. Sra. do Bom Sucesso", desc: "Erguida em pedra e óleo de baleia no centro histórico, é um dos templos mais antigos do Paraná." },
+            { ano: "1771", titulo: "Fundação Oficial da Vila", desc: "Instalação administrativa reunindo famílias açorianas e paulistas às margens da baía." },
+            { ano: "1950", titulo: "Expansão Balneária", desc: "Abertura de estradas e consolidação como destino turístico de veraneio." }
+          ]
+        },
+        comer: [
+          { prato: "Ostra Nativa de Guaratuba", onde: "Comunidade do Cabaraquara", desc: "Cultivadas nas águas limpas da baía, servidas frescas ao natural, gratinadas ou ao bafo." },
+          { prato: "Tainha Assada na Brasa", onde: "Orla Central e Caieiras", desc: "Recheada com farofa de camarão durante a temporada de inverno." },
+          { prato: "Caldeirada de Frutos do Mar", onde: "Restaurantes da Baía", desc: "Ensopado rico de peixes locais, mariscos, lula e camarão." }
+        ],
+        fazer: [
+          { titulo: "Morro do Brejatuba (Morro do Cristo)", tipo: "Mirante", desc: "Subida acessível com vista panorâmica de toda a orla de Guaratuba e da Serra do Mar." },
+          { titulo: "Passeio de Escuna pela Baía", tipo: "Náutico", desc: "Roteiro passando pelas ilhas internas, manguezais e parada no Salto Parati." },
+          { titulo: "Praia Brava, Caieiras e Prainha", tipo: "Praias & Surfe", desc: "Trechos variados entre mar aberto para surfistas e águas abrigadas junto ao canal." }
+        ],
+        guias: [
+          { nome: "Rota da Ostra — Guias do Cabaraquara", especialidade: "Turismo gastronômico, fazendas marinhas e passeios de barco", contato: "Estrada do Cabaraquara, km 6", idiomas: "Português" },
+          { nome: "Operadores Náuticos do Trapiche Central", especialidade: "Pesca esportiva na baía e acesso ao Salto Parati", contato: "Praça Coronel Alexandre Mafra", idiomas: "Português e Espanhol" }
+        ],
+        ajuda: {
+          emergencia: [
+            { servico: "Pronto Socorro Municipal de Guaratuba", detalhe: "Av. 29 de Abril, s/n — Centro • Atendimento 24h" },
+            { servico: "Corpo de Bombeiros / Guarda-Vidas", detalhe: "Emergência: 193 • Postos ativos em toda a orla" }
+          ],
+          dicas: [
+            "A travessia da Baía de Guaratuba entre Caieiras e Caiobá é feita por Ferry-Boat 24 horas por dia.",
+            "Na alta temporada, planeje horários alternativos para a travessia do ferry ou utilize a rota pela BR-376/SC-417."
+          ]
+        }
+      },
+      {
+        id: "3",
+        slug: "matinhos",
+        nome: "Matinhos",
+        cor: "#E62E2D",
+        textoClaro: true,
+        subtitulo: "Capital do surfe paranaense, famosa pelos balneários de Caiobá e pela orla revitalizada.",
+        fundacao: "12/06/1967",
+        area: "117,89 km²",
+        populacao: "39.259 hab.",
+        vocacao: "Balneário & Esportes Náuticos",
+        acesso: "PR-412 e PR-508",
+        videoYoutube: {
+          id: "ftBGb5PqPjY",
+          titulo: "Conheça Matinhos",
+          labelMinimizado: "Ver vídeo de Matinhos"
+        },
+        historia: {
+          resumo: "Originalmente habitada por pescadores artesanais e famílias europeias que se estabeleceram no século XIX, Matinhos ganhou impulso a partir da década de 1920 com a chegada dos primeiros veranistas a Caiobá. Emancipou-se de Paranaguá em 1967, tornando-se referência em urbanismo costeiro e esportes de praia.",
+          marcos: [
+            { ano: "1927", titulo: "Primeiras Residências de Veraneio", desc: "Desenvolvimento urbanístico de Caiobá atraído pelas praias Mansa e Brava." },
+            { ano: "1967", titulo: "Emancipação Política", desc: "Elevação de Matinhos à categoria de município autônomo do Litoral." },
+            { ano: "2022–2024", titulo: "Revitalização da Orla", desc: "Alargamento da faixa de areia, ciclovias e novos calçadões à beira-mar." }
+          ]
+        },
+        comer: [
+          { prato: "Camarão na Moranga & Petiscos de Praia", onde: "Orla de Caiobá", desc: "Porções generosas servidas nos quiosques e restaurantes frente ao mar." },
+          { prato: "Peixe Grelhado na Telha", onde: "Balneário Flamingo e Centro", desc: "Filé de linguado ou robalo com molho de alcaparras e acompanhamentos caiçaras." },
+          { prato: "Sorvetes Artesanais e Açaí Pós-Praia", onde: "Av. Atlântica — Caiobá", desc: "Parada clássica no fim de tarde após o pôr do sol na Praia Mansa." }
+        ],
+        fazer: [
+          { titulo: "Praia Mansa & Praia Brava de Caiobá", tipo: "Praias", desc: "Águas calmas e rasas na enseada da Praia Mansa e ondas constantes na Praia Brava." },
+          { titulo: "Trilha do Morro do Boi", tipo: "Ecoturismo", desc: "Caminhada de nível leve/moderado com mirante natural sobre o encontro da baía com o oceano." },
+          { titulo: "Pico de Matinhos", tipo: "Esporte", desc: "Point tradicional do surfe brasileiro, palco de campeonatos nacionais e internacionais." }
+        ],
+        guias: [
+          { nome: "Escolas de Surfe do Pico de Matinhos", especialidade: "Aulas de surfe, stand-up paddle e leitura de mar", contato: "Av. Atlântica — Próximo ao Pico", idiomas: "Português e Inglês" },
+          { nome: "Condutores do Parque Saint-Hilaire/Lange", especialidade: "Trilhas na Serra da Prata e cachoeiras", contato: "Sede ICMBio — PR-508", idiomas: "Português" }
+        ],
+        ajuda: {
+          emergencia: [
+            { servico: "UPA 24h Praia Grande / Hospital Navegantes", detalhe: "Av. Juscelino Kubitschek • Atendimento 24h" },
+            { servico: "Polícia Militar / Bombeiros", detalhe: "PM: 190 | Bombeiros: 193" }
+          ],
+          dicas: [
+            "A Praia Mansa de Caiobá é uma das mais indicadas do litoral para crianças e banho tranquilo.",
+            "Utilize as ciclovias contínuas da orla para deslocar-se entre o Centro e Caiobá sem enfrentar trânsito."
+          ]
+        }
+      },
+      {
+        id: "4",
+        slug: "pontal-do-parana",
+        nome: "Pontal do Paraná",
+        cor: "#F25C05",
+        textoClaro: true,
+        subtitulo: "23 km de praias distribuídos em 48 balneários com 100% de balneabilidade excelente, esculturas turísticas, ecoturismo e o embarque mais rápido para a Ilha do Mel.",
+        fundacao: "20/12/1995",
+        area: "200,41 km²",
+        populacao: "30.425 hab.",
+        vocacao: "48 Balneários, Náutico & Ecoturismo",
+        acesso: "PR-407 e PR-412",
+        videoYoutube: {
+          id: "Ed-v9cvx8_k",
+          titulo: "Conheça Pontal do Paraná",
+          labelMinimizado: "Ver vídeo de Pontal do Paraná"
+        },
+        historia: {
+          resumo: "Originalmente habitado por povos sambaquieiros e comunidades indígenas Guarani, o território de Pontal do Paraná foi doado pelo Governo do Estado a Paranaguá em 1951. Na década de 1980, a instalação de grandes empresas trouxe mais de 3.000 operários e impulsionou a criação do Centro de Biologia Marinha (CBM) e do Centro de Estudos do Mar da UFPR (CEM). Após movimento popular iniciado em 1987, conquistou sua emancipação política pela Lei Estadual nº 11.252, em 20 de dezembro de 1995.",
+          marcos: [
+            { ano: "Pré-história", titulo: "Sambaquis & Povos Originários", desc: "Presença ancestral dos sambaquieiros e indígenas; o Sambaqui do Guaraguaçu foi tombado em 1982 pelo Patrimônio Histórico do PR." },
+            { ano: "1951", titulo: "Doação da Área Estadual", desc: "O Governo do Estado do Paraná doa a área litorânea ao município de Paranaguá." },
+            { ano: "Anos 1980", titulo: "Expansão Urbana e CEM-UFPR", desc: "Chegada de mais de 3.000 trabalhadores e implantação do Centro de Biologia Marinha e do Centro de Estudos do Mar (UFPR) em Pontal do Sul." },
+            { ano: "1987", titulo: "Movimento de Emancipação", desc: "Moradores dos balneários organizam a reivindicação pela autonomia política da região." },
+            { ano: "20/12/1995", titulo: "Emancipação Oficial (Lei nº 11.252)", desc: "Criação oficial de Pontal do Paraná, reunindo 48 balneários ao longo de 23 km de praias oceânicas." }
+          ]
+        },
+        comer: [
+          { prato: "Cambira Tradicional (Símbolo Caiçara)", onde: "Simples Gastrobar (Praia de Leste) e Festival de Gastronomia Caiçara", desc: "Originada na fartura da tainha, quando o peixe era salgado e pendurado no cipó 'Imbira' para secar ao sol ou no fogão à lenha. Preparada com peixe defumado, banana, farinha e especiarias, servida com pirão e arroz." },
+          { prato: "Caranguejo-Uçá na Temporada", onde: "Circuito do Festival do Caranguejo e Praça de Shangri-lá", desc: "Consumido legalmente de 1º de dezembro a 14 de março (respeitando as paradas de 'andada' em jan/fev), tanto na clássica dúzia quanto em pastéis, coxinhas, risotos, lasanhas e hambúrgueres." },
+          { prato: "Frutos do Mar Frescos o Ano Todo", onde: "Restaurantes de Praia de Leste, Ipanema, Shangri-lá e Pontal do Sul", desc: "Sequências de camarão branco, peixes na chapa, anéis de lula, casquinha de siri e bolinhos pescados artesanalmente na costa." },
+          { prato: "Café Caiçara do Guaraguaçu", onde: "Comunidade do Guaraguaçu", desc: "Mesa colonial regional com pães artesanais, bolos, geleias, patês e sucos naturais preparados com ingredientes locais." }
+        ],
+        comerExtras: [
+          { nome: "Simples Gastrobar", detalhe: "Av. Lauro Teixeira Neto, 230 (Calçadão de Praia de Leste) • Tel.: (41) 99967-3293 • Seg–Sáb 11h–23h, Dom 11h–16h (Cambira o ano inteiro)" },
+          { nome: "Bares & Restaurantes Citados no Portal", detalhe: "Gaivotas Burguer Beers • Restaurante e Lancheira P29 • Restaurante Yemanjá • Restaurante Ilha Bela • Santo Pastel • Buffet Pipol" },
+          { nome: "Sabores Regionais e Orla", detalhe: "Caiçara da Neia • Restaurante La Playa • Beira Rio Pastel & Cia • A Baroneza • Karranka Pontal do Sul • Cantinho do Mundo" }
+        ],
+        fazer: [
+          { titulo: "48 Balneários & 23 km de Praias", tipo: "Veraneio & Surfe", desc: "Águas mornas e 100% de balneabilidade excelente (Praia de Leste, Santa Terezinha, Ipanema, Shangri-lá, Atami, Barrancos, Marissol e Pontal do Sul), ideais para banho, surfe e stand-up paddle." },
+          { titulo: "Travessia Rápida para a Ilha do Mel", tipo: "Turismo Náutico", desc: "Saídas diárias pelo Terminal de Embarque de Pontal do Sul com travessia de 10 a 25 minutos, além de passeios agendados pela Baía de Paranaguá com avistamento de botos." },
+          { titulo: "Roteiro das 5 Esculturas Turísticas", tipo: "Cultura & Fotos", desc: "Caranguejo Gigante (10m — Shangri-lá), Tartaruga-de-Couro (9,75m — Pontal do Sul), Camarão Branco (Praia de Leste), Robalo (4m — Rio Guaraguaçu) e Coruja-Buraqueira (Santa Terezinha, por Índio Artesão)." },
+          { titulo: "Parque Nacional Marinho das Ilhas dos Currais", tipo: "Mergulho & Conservação", desc: "Arquipélago a 11 km de Praia de Leste (ilhas Grapirá, Dois Picos e Filhote — 1.359,69 ha), um dos 3 Parques Nacionais Marinhos do Brasil. Profundidade até 15m; mergulho com autorização do ICMBio (41) 3452-6340." },
+          { titulo: "Naufrágios 'Dianka e Espera 7' & Projeto RAM/REBIMAR", tipo: "Mergulho Avançado", desc: "Considerado o melhor ponto de mergulho do Paraná (21–27m, a 41,7 km da costa), lar de grandes meros e cardumes, somado a mais de 7.500 estruturas de recifes artificiais (MarBrasil/UFPR)." },
+          { titulo: "Estrada Ecológica do Guaraguaçu & 6 Caminhadas", tipo: "Ecoturismo", desc: "Percurso até o Sambaqui (tombado em 1982) passando pela Aldeia Guarani M'Byá Karaguatá Poty, além dos circuitos de 10 km: Ilha do Maciel, Brisa-Mar, Colônia Pereira e Guaraguaçu." },
+          { titulo: "Lanço da Tainha (Maio a Julho)", tipo: "Tradição Caiçara", desc: "Pesca artesanal de inverno com canoas a remo (sem motor) e mutirão de pescadores e turistas puxando redes à areia." },
+          { titulo: "Navegação de Lazer & Marinas", tipo: "Polo Náutico", desc: "Maior concentração de marinas e garagens náuticas do Sul do país, com acesso privilegiado às ilhas da Baía de Paranaguá." }
+        ],
+        eventos: [
+          { nome: "Festival do Caranguejo", periodo: "Dezembro / Janeiro", desc: "Abertura oficial na Praça de Shangri-lá e circuito gastronômico nos balneários celebrando a temporada do crustáceo." },
+          { nome: "Arraiá Caiçara", periodo: "Junho • Balneário Marissol", desc: "Maior festa junina do litoral paranaense (gratuita, no Calendário Oficial do Estado), com mais de 30 barracas escolares, quadrilhas, carimbó, forró e shows." },
+          { nome: "Festival de Gastronomia Caiçara", periodo: "Junho", desc: "Celebração da Cambira tradicional e releituras da cozinha caiçara local." },
+          { nome: "Enduro Equestre", periodo: "Julho • Balneário Barrancos", desc: "Única pista de praia ativa do Brasil para a modalidade (Campeonato Paranaense e JAN), com provas de 10 km, 20 km, profissionais e 'Endurinho' infantil." },
+          { nome: "Pontal Motor's & Camacho", periodo: "Ao longo do ano", desc: "Pontal Motor's (encontro gratuito de motociclistas no Marissol para ~20 mil pessoas) e Camacho — Festa do Camarão e do Chope em Praia de Leste." }
+        ],
+        secoesGuias: [
+          {
+            badge: "Travessias & Passeios Turísticos",
+            titulo: "Passeios Náuticos, Culturais e Ecoturismo em Pontal do Paraná",
+            subtitulo: "Operadores oficiais, lanchas, veleiro e vivências culturais com endereço, regras de agendamento e contato direto.",
+            linkOficial: "https://pontalasuapraia.com.br/passeios-turisticos/",
+            linkLabel: "Ver todos no portal oficial ↗",
+            itens: [
+              {
+                nome: "ABALINE — Travessia Ilha do Mel",
+                tag: "Travessia Oficial",
+                desc: "Associação dos Barqueiros do Litoral Norte com linhas regulares diárias (10 a 25 min) para Nova Brasília e Encantadas e venda de bilhetes online.",
+                local: "Terminal de Embarque — Pontal do Sul",
+                horario: "Saídas regulares diárias",
+                telefone: "(41) 3455-2616",
+                extra: "Instagram: @abaline_pr"
+              },
+              {
+                nome: "COTRANAUTA",
+                tag: "Travessia & Baía",
+                desc: "Cooperativa dos Transportadores Náuticos e Autônomos atuando na travessia oficial à Ilha do Mel e passeios agendados pela Baía de Paranaguá.",
+                local: "Terminal de Embarque — Pontal do Sul",
+                horario: "Saídas diárias e sob agendamento",
+                telefone: "(41) 99139-8094"
+              },
+              {
+                nome: "Sambaqui Tour",
+                tag: "Ilhas dos Currais & Aves",
+                desc: "Passeio 360° em torno do Parque Nacional Marinho das Ilhas dos Currais integrando ecoturismo, aventura e birdwatching (grupos de até 10 pessoas).",
+                local: "Rua Agrícola, 40 — Jardim Jacarandá (Praia de Leste)",
+                horario: "Qui a Dom (manhã) • Agendamento obrigatório 24h antes",
+                telefone: "(41) 99284-6918 / (41) 99937-2427"
+              },
+              {
+                nome: "Viagem e Mergulho.com",
+                tag: "Lancha & Roteiros",
+                desc: "Passeios de lancha para Baía dos Golfinhos (Ilha das Peças), Ilha das Palmas, Superagui, Guaraqueçaba, Porto de Paranaguá, Antonina e guiamento na Ilha do Mel.",
+                local: "Rua Arthur João de Campos, 447 — Pontal do Sul",
+                horario: "Agendamento antecipado de 2 a 3 dias",
+                telefone: "(41) 99672-5338",
+                extra: "viagememergulho@gmail.com"
+              },
+              {
+                nome: "Veleiro Limonada",
+                tag: "Experiência em Veleiro",
+                desc: "Navegação exclusiva (1 a 4 pessoas) com noções de segurança marinha, manobras de vela, almoço a bordo e certificado de marujo.",
+                local: "Rua da Soja, s/n — Iate Clube Pontal do Sul",
+                horario: "Todos os dias • Agendamento com 3 dias de antecedência",
+                telefone: "(41) 99968-0342"
+              },
+              {
+                nome: "Recreart — Imersão Guarani",
+                tag: "Cultura Indígena",
+                desc: "Visita guiada à Aldeia Indígena Guaviraty (até 44 pessoas) com conversa com líderes comunitários, danças tradicionais e oficina de artesanato.",
+                local: "Alameda 19 de Dezembro, 238 — Balneário Canoas",
+                horario: "Sáb e Dom, 14h–17h (exceto nov.) • Agendar 24h antes",
+                telefone: "(41) 99633-6784",
+                extra: "recreart.1618@gmail.com"
+              },
+              {
+                nome: "Recanto Eco-Guaraguaçu",
+                tag: "FlexBoat & Rio",
+                desc: "Passeio de FlexBoat pelo Rio Guaraguaçu até o encontro das águas com observação de botos e guarás, Aldeia Karaguatá Poty e Sambaquis (2 a 20 pessoas).",
+                local: "Estr. Domingos Mesquita Santana, 601 — Guaraguaçu",
+                horario: "Diariamente, 8h às 22h • Reserva com 24h de antecedência",
+                extra: "Informações via SMDES: (41) 93500-7978"
+              },
+              {
+                nome: "Guará Ilhas e Trilhas",
+                tag: "Ilhas & Trilhas",
+                desc: "Operadora receptiva especializada em roteiros guiados pelas ilhas, praias preservadas e trilhas ecológicas do litoral.",
+                local: "Pontal do Paraná — Atendimento receptivo",
+                telefone: "(41) 99678-4169",
+                extra: "guarailhasetrilhas@gmail.com"
+              },
+              {
+                nome: "Agência de Viagens Taborda Tur",
+                tag: "Agência Local",
+                desc: "Agência de viagens com suporte a passeios turísticos, traslados e roteiros regionais no litoral paranaense.",
+                local: "Rua Manoel Marquês, 605 — Praia de Leste",
+                telefone: "(41) 3458-5893"
+              }
+            ]
+          },
+          {
+            badge: "Guias & Condutores",
+            titulo: "Guias de Turismo Credenciados em Pontal do Paraná",
+            subtitulo: "Profissionais especializados em ecoturismo, trilhas, montanhismo e educação ambiental.",
+            linkOficial: "https://pontalasuapraia.com.br/guias-de-turismo/",
+            linkLabel: "Ver lista de guias no portal ↗",
+            itens: [
+              {
+                nome: "Litoral Nota Cem — Museu Marinho",
+                tag: "Ecoturismo & Aventura",
+                desc: "Condução guiada em trilhas na Ilha do Mel, montanhismo, manguezais e visitas educativas ao Museu Marinho com biólogo e condutores de aventura.",
+                local: "Av. Beira-Mar, 3015 — Pontal do Sul",
+                telefone: "(41) 99901-0409",
+                extra: "litoralnotacem@gmail.com • @litoralnotacem"
+              },
+              {
+                nome: "Guias Individuais Credenciados (CADASTUR)",
+                tag: "Diretório Oficial",
+                desc: "O portal oficial mantém os perfis individuais e contatos diretos dos guias locais credenciados (Carolina Gonçalves, Kalu Camila, Karoline Santos e Nanda) para roteiros personalizados.",
+                local: "Atendimento em todos os 48 balneários e Ilha do Mel",
+                extra: "Consulte os perfis no botão acima ou via Turismo: (41) 3455-9631"
+              }
+            ]
+          },
+          {
+            badge: "Polo Náutico",
+            titulo: "Marinas e Apoio Náutico em Pontal do Paraná",
+            subtitulo: "Maior concentração de marinas e garagens náuticas do Sul do Brasil, com acesso direto à Baía de Paranaguá.",
+            linkOficial: "https://pontalasuapraia.com.br/marinas/",
+            linkLabel: "Ver todas as marinas ↗",
+            itens: [
+              {
+                nome: "Iate Clube Pontal do Sul",
+                tag: "Marina & Restaurante",
+                desc: "Estrutura completa de marina com restaurante aberto ao público geral das 9h às 21h.",
+                local: "Rua da Soja, 502 — Pontal do Sul",
+                horario: "Marina: 7h30–18h (qua fechado na baixa temporada)",
+                telefone: "(41) 3455-1141",
+                extra: "Restaurante: (41) 99758-4147 • secretaria@icps.com.br"
+              },
+              {
+                nome: "Porto Marina & Pousada Mares do Sul",
+                tag: "Marina & Hospedagem",
+                desc: "Complexo náutico integrado à pousada e espaço de lazer à beira da baía, com apoio para embarcações e visitantes.",
+                local: "Av. Beira-Mar, 88 — Pontal do Sul",
+                telefone: "(41) 99286-8808",
+                extra: "contato@marinamaresdosul.com.br"
+              },
+              {
+                nome: "Marina Tropical",
+                tag: "Garagem Náutica",
+                desc: "Guarda de embarcações e estrutura de hospedagem em Pontal do Sul com saída rápida para a Ilha do Mel e ilhas da baía.",
+                local: "Balneário Pontal do Sul",
+                telefone: "(41) 3455-3408"
+              },
+              {
+                nome: "Demais Marinas da Região Náutica",
+                tag: "Pontal do Sul",
+                desc: "Inclui Marina Albatroz (Rua dos Iates, s/n), Marina Tâmo a Toa, Marina Central Náutica, Marina Las Palmas, Marina Trevo e Biomar Marina.",
+                local: "Polo Náutico de Pontal do Sul",
+                extra: "Endereços completos disponíveis no diretório oficial de marinas"
+              }
+            ]
+          },
+          {
+            badge: "Onde Dormir",
+            titulo: "Hotéis, Pousadas e Hostels em Pontal do Paraná",
+            subtitulo: "Opções de hospedagem entre a Mata Atlântica, os balneários oceânicos e o embarque para a Ilha do Mel.",
+            linkOficial: "https://pontalasuapraia.com.br/hospedagem/",
+            linkLabel: "Ver catálogo de hospedagens ↗",
+            itens: [
+              {
+                nome: "Mata Atlântica Park Hotel",
+                tag: "Hotel Fazenda",
+                desc: "Conceito de hotel fazenda e ecoturismo cercado pela floresta, com estrutura de lazer para famílias.",
+                local: "Rodovia Alexandra–Matinhos (PR-508), km 12",
+                telefone: "(41) 99911-6974"
+              },
+              {
+                nome: "Hotel Morada do Sol",
+                tag: "Hotel",
+                desc: "Hotelaria tradicional em localização estratégica próxima ao mar e ao comércio central dos balneários.",
+                local: "Rodovia PR-412, nº 5495 — Balneário Ipanema",
+                telefone: "(41) 3457-9154"
+              },
+              {
+                nome: "Pousada Vila do Mel",
+                tag: "Pé na Areia • Adultos",
+                desc: "Pousada pé na areia exclusiva para adultos e pet-friendly, com piscina, espaço gourmet e locação de stand-up paddle.",
+                local: "Rua Flor de Maio, 3803 — Pontal do Sul",
+                telefone: "(41) 3455-2283"
+              },
+              {
+                nome: "Hostel Casa das Samambaias",
+                tag: "Hostel",
+                desc: "Hospitalidade acolhedora e econômica com acomodações organizadas próximas ao embarque para a Ilha do Mel.",
+                local: "Alameda Yolando Pinheiro, 221 — Jardim Marines (Pontal do Sul)",
+                telefone: "(41) 99246-9110"
+              },
+              {
+                nome: "Eco Pousada Perequê",
+                tag: "Pousada Temática",
+                desc: "Quatro suítes exclusivas com decoração caiçara e de pesca, quiosque iluminado no jardim e vivência com os anfitriões.",
+                local: "Pontal do Sul (em frente à escultura da Tartaruga)",
+                horario: "Funcionamento o ano todo • Reserva antecipada"
+              },
+              {
+                nome: "Pousada Guesthouse Kazapraia",
+                tag: "Guesthouse",
+                desc: "Hospedagem intimista próxima à orla com foco em descanso e hospitalidade costeira.",
+                local: "Rua Niterói, 381 — Balneário Leblon"
+              },
+              {
+                nome: "Outras Pousadas e Chalés",
+                tag: "Mais Opções",
+                desc: "Village Pontal (chalés mobiliados de 2 quartos), Pousada Canadá, Pousada Cantinho da Lilica, Parilla Fenix e Recanto Eco-Guaraguaçu.",
+                local: "Distribuídas entre Praia de Leste, Ipanema e Pontal do Sul",
+                extra: "Consulte disponibilidade no portal oficial de hospedagem"
+              }
+            ]
+          }
+        ],
+        ajuda: {
+          emergencia: [
+            { servico: "Secretaria de Turismo (SMDES) — Pontal a Sua Praia", detalhe: "Tel.: (41) 3455-9631 | WhatsApp: (41) 93500-7978 • pontalprturismo@gmail.com | @pontalasuapraia" },
+            { servico: "ICMBio — Autorização de Mergulho (Ilhas dos Currais)", detalhe: "Tel.: (41) 3452-6340 • Desembarque proibido nas ilhas; mergulho somente com autorização" },
+            { servico: "Pronto Atendimento 24h — Praia de Leste", detalhe: "Rodovia PR-412 • Urgência médica | PM: 190 | Guarda Municipal: 153 | Bombeiros: 193" }
+          ],
+          dicas: [
+            "Caminhadas na Natureza: inscrições e calendário oficial em pontaldoparana.caminhadas.info ou caminhadaspontal@outlook.com.",
+            "Para ir à Ilha do Mel por Pontal do Sul, é possível comprar bilhetes de barco online com antecedência junto à ABALINE.",
+            "Respeite o defeso e os períodos de 'andada' do caranguejo-uçá (janeiro/fevereiro) e preserve a vegetação de restinga nos acessos à praia.",
+            "O Iate Clube Pontal do Sul (Rua da Soja, 502) possui restaurante aberto ao público das 9h às 21h (fechado às quartas na baixa temporada)."
+          ]
+        }
+      },
+      {
+        id: "5",
+        slug: "morretes",
+        nome: "Morretes",
+        cor: "#B8D935",
+        textoClaro: false,
+        subtitulo: "Joia histórica aos pés da Serra do Mar, berço do Barreado e destino do famoso passeio de trem.",
+        fundacao: "31/10/1733",
+        area: "684,58 km²",
+        populacao: "18.309 hab.",
+        vocacao: "Gastronomia, História e Serra",
+        acesso: "Estrada da Graciosa, BR-277 e Trem",
+        videoYoutube: {
+          id: "OHlNh7CzK5w",
+          titulo: "Conheça Morretes",
+          labelMinimizado: "Ver vídeo de Morretes"
+        },
+        historia: {
+          resumo: "Fundada em 1733 pelo ouvidor Rafael Pires Pardinho, Morretes cresceu às margens do Rio Nhundiaquara como ponto de pouso de tropeiros que desciam a Serra do Mar vindos de Curitiba. No século XIX, prosperou com os engenhos de erva-mate e aguardente, legando um centro histórico preservado.",
+          marcos: [
+            { ano: "1733", titulo: "Demarcação da Freguesia", desc: "Fundação oficial às margens do Rio Nhundiaquara." },
+            { ano: "1873", titulo: "Conclusão da Estrada da Graciosa", desc: "Pavimentação da antiga trilha dos tropeiros através da Serra do Mar." },
+            { ano: "1885", titulo: "Estação Ferroviária de Morretes", desc: "Integração à ferrovia Paranaguá–Curitiba, impulsionando o turismo serrano." }
+          ]
+        },
+        comer: [
+          { prato: "Barreado Original de Morretes", onde: "Restaurantes da Rua XV de Novembro (Beira-Rio)", desc: "Cozido por até 12 horas em panela de barro lacrada com pirão de farinha de mandioca, banana-prata e laranja." },
+          { prato: "Cachaça Artesanal de Morretes", onde: "Alambiques de Porto de Cima e Anhaia", desc: "Aguardentes premiadas envelhecidas em tonéis de carvalho, amburana e jequitibá." },
+          { prato: "Bala de Banana & Sorvete de Gengibre", onde: "Feirinha de Artesanato no Centro", desc: "Doces tradicionais produzidos com frutas cultivadas nos sítios da serra." }
+        ],
+        fazer: [
+          { titulo: "Passeio de Trem pela Serra do Mar", tipo: "Ferroviário", desc: "Viagem panorâmica entre Curitiba e Morretes cruzando pontes suspensas e túneis na Mata Atlântica." },
+          { titulo: "Descida pela Estrada da Graciosa", tipo: "Cênico", desc: "Trajeto histórico cercado por hortênsias, mirantes e recantos para piquenique." },
+          { titulo: "Boia-Cross no Rio Nhundiaquara", tipo: "Aventura", desc: "Descida divertida pelas águas cristalinas do rio em meio à floresta." },
+          { titulo: "Parque Estadual Pico do Marumbi", tipo: "Montanhismo", desc: "Berço do montanhismo no Brasil, com trilhas e escaladas técnicas." }
+        ],
+        guias: [
+          { nome: "Condutores de Montanha do Marumbi", especialidade: "Trilhas na Serra do Mar, Pico do Marumbi e Caminho do Itupava", contato: "Estação Marumbi / Porto de Cima", idiomas: "Português e Inglês" },
+          { nome: "Agências de Receptivo Local (Centro Histórico)", especialidade: "Traslado trem/van, boia-cross e roteiro dos alambiques", contato: "Rua XV de Novembro — Centro", idiomas: "Português, Inglês e Espanhol" }
+        ],
+        ajuda: {
+          emergencia: [
+            { servico: "Hospital e Maternidade Dr. Alcídio Bortolin", detalhe: "Rua Padre Saviniano, 412 • Atendimento 24h" },
+            { servico: "Posto da Polícia Rodoviária (Estrada da Graciosa)", detalhe: "PR-410 • Informações sobre condições da serra" }
+          ],
+          dicas: [
+            "Em dias de chuva intensa na serra, verifique as condições de tráfego da Estrada da Graciosa antes de subir.",
+            "Para o passeio de trem, reserve os bilhetes com antecedência — especialmente aos fins de semana e feriados."
+          ]
+        }
+      },
+      {
+        id: "6",
+        slug: "antonina",
+        nome: "Antonina",
+        cor: "#F7C318",
+        textoClaro: false,
+        subtitulo: "Cidade histórica tombada no fundo da baía, emoldurada pelas montanhas da Serra do Mar.",
+        fundacao: "06/11/1797",
+        area: "882,31 km²",
+        populacao: "18.091 hab.",
+        vocacao: "Cultura, Patrimônio e Ecoturismo",
+        acesso: "PR-408 e Estrada da Graciosa",
+        videoYoutube: {
+          id: "xc58vHdSggc",
+          titulo: "Conheça Antonina",
+          labelMinimizado: "Ver vídeo de Antonina"
+        },
+        historia: {
+          resumo: "Elevada à vila em 1797 sob o nome de Antonina em homenagem ao príncipe Dom Antônio, a cidade viveu seu apogeu econômico no final do século XIX e início do século XX como quarto maior porto exportador do Brasil, escoando erva-mate e madeira pelos trapiches da baía.",
+          marcos: [
+            { ano: "1715", titulo: "Capela de Nossa Senhora do Pilar", desc: "Marco inicial da povoação no alto do morro com vista para toda a baía." },
+            { ano: "1797", titulo: "Elevação à Vila de Antonina", desc: "Reconhecimento administrativo e expansão portuária." },
+            { ano: "2012", titulo: "Tombamento pelo IPHAN", desc: "Reconhecimento nacional do conjunto arquitetônico e paisagístico do centro histórico." }
+          ]
+        },
+        comer: [
+          { prato: "Bala de Banana de Antonina", onde: "Fábricas tradicionais no Centro", desc: "Ícone doce do Paraná, feita com receita centenária e ingredientes naturais." },
+          { prato: "Barreado e Frutos do Mar na Baía", onde: "Restaurantes da Ponta da Pita e Praça Coronel Macedo", desc: "Culinária típica com vista para os morros que cercam a baía." },
+          { prato: "Caranguejo na Temporada de Verão", onde: "Petiscarias à beira da baía", desc: "Servido inteiro com vinagrete e pirão durante o período permitido." }
+        ],
+        fazer: [
+          { titulo: "Ponta da Pita", tipo: "Paisagem", desc: "Formação rochosa que avança sobre a Baía de Antonina, perfeita para contemplar o pôr do sol." },
+          { titulo: "Centro Histórico & Armazém Macedo", tipo: "Cultura", desc: "Caminhada pelas ruas de paralelepípedos, casarões imperiais e espaço cultural restaurado." },
+          { titulo: "Reserva Natural Guaricica (SPVS)", tipo: "Natureza", desc: "Trilhas guiadas em área de restauração florestal da Mata Atlântica e observação de aves." }
+        ],
+        guias: [
+          { nome: "Guias Culturais do Centro Histórico", especialidade: "Roteiros arquitetônicos, história do mate e carnaval tradicional", contato: "Praça Coronel Macedo — Centro", idiomas: "Português" },
+          { nome: "Monitores Ambientais da Reserva Guaricica", especialidade: "Birdwatching (observação de aves) e trilhas ecológicas", contato: "Estrada do Bairro Alto — Cacatu", idiomas: "Português e Inglês" }
+        ],
+        ajuda: {
+          emergencia: [
+            { servico: "Hospital Municipal Dr. Sílvio Bittencourt Linhares", detalhe: "Rua Dr. Carlos Gomes da Costa • Atendimento 24h" },
+            { servico: "Polícia Militar / Defesa Civil", detalhe: "PM: 190 | Defesa Civil: 199" }
+          ],
+          dicas: [
+            "Em julho, Antonina sedia o tradicional Festival de Inverno da UFPR, com oficinas e shows gratuitos.",
+            "Combine a visita a Antonina com Morretes no mesmo dia: as duas cidades ficam a apenas 15 km de distância."
+          ]
+        }
+      },
+      {
+        id: "7",
+        slug: "guaraquecaba",
+        nome: "Guaraqueçaba",
+        cor: "#1B5E3A",
+        textoClaro: true,
+        subtitulo: "Santuário ecológico da Mata Atlântica, lar do Parque Nacional do Superagui e da cultura caiçara.",
+        fundacao: "11/03/1880",
+        area: "2.017,03 km²",
+        populacao: "7.430 hab.",
+        vocacao: "Ecoturismo e Cultura Caiçara",
+        acesso: "Barco (via Paranaguá) ou PR-405",
+        videoYoutube: {
+          id: "aeoVGa4yUqc",
+          titulo: "Conheça Guaraqueçaba",
+          labelMinimizado: "Ver vídeo de Guaraqueçaba"
+        },
+        historia: {
+          resumo: "Maior município em extensão territorial do litoral paranaense, Guaraqueçaba teve ocupação iniciada no século XVI e tornou-se município em 1880. Isolada geograficamente pelas montanhas da Serra do Mar e pelo complexo estuarino-lagunar, preservou o maior contínuo de Mata Atlântica do país e tradições caiçaras centenárias.",
+          marcos: [
+            { ano: "1880", titulo: "Emancipação Política", desc: "Criação do município abrangendo vilas continentais e ilhas do complexo lagunar." },
+            { ano: "1989", titulo: "Criação do Parque Nacional do Superagui", desc: "Proteção federal de 34 mil hectares de ilhas, restingas e manguezais." },
+            { ano: "1999", titulo: "Patrimônio Natural da Humanidade (UNESCO)", desc: "Reconhecimento internacional da Reserva da Biosfera da Mata Atlântica na região." }
+          ]
+        },
+        comer: [
+          { prato: "Peixe Fresco Grelhado na Folha de Bananeira", onde: "Vila de Superagui e Sede", desc: "Pescado do dia temperado com ervas locais, servido com arroz, pirão e banana." },
+          { prato: "Marisco Lambe-Lambe", onde: "Ilha das Peças e Barra do Ararapira", desc: "Mariscos cozidos com arroz temperado, prato típico das comunidades insulares." },
+          { prato: "Farinha de Mandioca Torrada na Casa de Farinha", onde: "Comunidades rurais do Tagaçaba", desc: "Produção artesanal em fornos à lenha que acompanha toda a culinária local." }
+        ],
+        fazer: [
+          { titulo: "Parque Nacional do Superagui", tipo: "Natureza", desc: "Praia deserta de 38 km, vilarejo caiçara acolhedor e habitat do raro mico-leão-da-cara-preta." },
+          { titulo: "Ilha das Peças & Botos-Cinza", tipo: "Vida Marinha", desc: "Avistamento de golfinhos (botos-cinza) que nadam próximos aos trapiches e embarcações." },
+          { titulo: "Reserva Natural Salto Morato", tipo: "Cachoeira", desc: "Queda d'água de cerca de 100 metros em meio à floresta preservada, com aquário natural e trilhas." }
+        ],
+        guias: [
+          { nome: "Anfitriões Caiçaras da Vila de Superagui", especialidade: "Pousadas familiares, trilhas na ilha e rodas de fandango", contato: "Vila de Superagui — Trapiche", idiomas: "Português" },
+          { nome: "Barqueiros do Trapiche de Guaraqueçaba", especialidade: "Navegação pelo Canal do Varadouro, Ilha das Peças e baías", contato: "Trapiche Municipal — Centro", idiomas: "Português" }
+        ],
+        ajuda: {
+          emergencia: [
+            {
+              servico: "Secretaria de Turismo (SMDES) — Pontal a Sua Praia",
+              detalhe: "Tel.: (41) 3455-9631 | WhatsApp: (41) 93500-7978 • pontalprturismo@gmail.com | @pontalasuapraia",
+              site: "https://pontalasuapraia.com.br/"
+            },
+            { servico: "ICMBio — Autorização de Mergulho (Ilhas dos Currais)", detalhe: "Tel.: (41) 3452-6340 • Desembarque proibido nas ilhas; mergulho somente com autorização" },
+            { servico: "Pronto Atendimento 24h — Praia de Leste", detalhe: "Rodovia PR-412 • Urgência médica | PM: 190 | Guarda Municipal: 153 | Bombeiros: 193" }
+          ],
+// ... existing code ... -->
+              <div class="space-y-3">
+                ${c.ajuda.emergencia.map(item => `
+                  <div class="p-4 rounded-2xl bg-[#F7F2E7] border-2 border-[#11241B]">
+                    <h3 class="font-nav-cidade font-extrabold text-[#11241B] text-sm">${item.servico}</h3>
+                    <p class="text-xs sm:text-sm text-[#11241B]/80 mt-1 leading-relaxed">${item.detalhe}</p>
+                    ${item.site ? `
+                      <p class="mt-2">
+                        <a
+                          href="${item.site}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 font-nav-cidade text-xs sm:text-sm font-extrabold text-[#1D3494] hover:text-[#F25C05] underline break-all"
+                        >
+                          <span>Site: ${item.site}</span>
+                          <span>↗</span>
+                        </a>
+                      </p>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (abaAtual === 'comer') {
+        const blocoRestaurantes = c.comerExtras ? `
+          <div class="mt-8 bg-[#EAE1CE] rounded-3xl p-5 sm:p-7 border-2 border-[#11241B] sombra-gravura-clara">
+            <span class="inline-block font-nav-cidade text-[11px] font-extrabold uppercase tracking-wider bg-[#113524] text-[#F7F2E7] px-3 py-1 rounded-full mb-3">
+              Diretório Gastronômico
+            </span>
+            <h3 class="font-organica text-xl sm:text-2xl font-extrabold text-[#11241B] mb-4">
+              Bares e Restaurantes em ${c.nome}
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${c.comerExtras.map(loc => `
+                <div class="bg-[#F7F2E7] rounded-2xl p-4 border-2 border-[#11241B]">
+                  <h4 class="font-nav-cidade font-extrabold text-sm text-[#11241B] mb-1.5">${loc.nome}</h4>
+                  <p class="text-xs sm:text-sm text-[#11241B]/80 leading-relaxed">${loc.detalhe}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        tabContentContainerEl.innerHTML = `
+          <div class="mb-5">
+            <h2 class="font-organica text-2xl sm:text-3xl font-extrabold text-[#11241B]">Sabores Típicos de ${c.nome}</h2>
+            <p class="text-[#11241B]/80 text-sm sm:text-base mt-1">Pratos tradicionais, ingredientes locais e onde experimentar a gastronomia caiçara e serrana.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            ${c.comer.map(item => `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#11241B] sombra-gravura-clara">
+                <div class="inline-block text-[11px] sm:text-xs font-nav-cidade font-extrabold text-[#11241B] bg-[#F7C318] border-2 border-[#11241B] px-3 py-1 rounded-full mb-3">
+                  Onde encontrar: ${item.onde}
+                </div>
+                <h3 class="font-nav-cidade text-base sm:text-lg font-extrabold text-[#11241B] mb-2">${item.prato}</h3>
+                <p class="text-sm text-[#11241B]/85 leading-relaxed">${item.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+          ${blocoRestaurantes}
+        `;
+      } else if (abaAtual === 'fazer') {
+        const blocoEventos = c.eventos ? `
+          <div class="mt-8 bg-[#EAE1CE] rounded-3xl p-5 sm:p-7 border-2 border-[#11241B] sombra-gravura-clara">
+            <span class="inline-block font-nav-cidade text-[11px] font-extrabold uppercase tracking-wider bg-[#F25C05] text-[#F7F2E7] px-3 py-1 rounded-full border border-[#11241B] mb-3">
+              Calendário Oficial
+            </span>
+            <h3 class="font-organica text-xl sm:text-2xl font-extrabold text-[#11241B] mb-4">
+              Principais Eventos em ${c.nome}
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${c.eventos.map(ev => `
+                <div class="bg-[#F7F2E7] rounded-2xl p-4 border-2 border-[#11241B]">
+                  <span class="inline-block font-nav-cidade text-[11px] font-extrabold text-[#113524] bg-[#B8D935] px-2.5 py-0.5 rounded-full border border-[#11241B] mb-2">
+                    ${ev.periodo}
+                  </span>
+                  <h4 class="font-nav-cidade font-extrabold text-sm sm:text-base text-[#11241B] mb-1">${ev.nome}</h4>
+                  <p class="text-xs sm:text-sm text-[#11241B]/80 leading-relaxed">${ev.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        tabContentContainerEl.innerHTML = `
+          <div class="mb-5">
+            <h2 class="font-organica text-2xl sm:text-3xl font-extrabold text-[#11241B]">Roteiros e Experiências em ${c.nome}</h2>
+            <p class="text-[#11241B]/80 text-sm sm:text-base mt-1">Atrações naturais, passeios históricos, esportes e atividades ao ar livre recomendadas.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            ${c.fazer.map(atr => `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#11241B] sombra-gravura-clara">
+                <span class="inline-block text-[11px] sm:text-xs font-nav-cidade font-extrabold text-[#11241B] bg-[#B8D935] border-2 border-[#11241B] px-3 py-1 rounded-full mb-3">
+                  ${atr.tipo}
+                </span>
+                <h3 class="font-nav-cidade text-base sm:text-lg font-extrabold text-[#11241B] mb-2">${atr.titulo}</h3>
+                <p class="text-sm text-[#11241B]/85 leading-relaxed">${atr.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+          ${blocoEventos}
+        `;
+      } else if (abaAtual === 'guias') {
+        const formatarTelHref = (tel) => {
+          const primeiro = String(tel).split('/')[0];
+          const digitos = primeiro.replace(/\D/g, '');
+          return digitos ? `tel:+55${digitos}` : null;
+        };
+
+        const renderCardServico = (item) => {
+          const telHref = item.telefone ? formatarTelHref(item.telefone) : null;
+          return `
+            <article class="bg-[#F7F2E7] rounded-2xl p-4 sm:p-5 border-2 border-[#11241B] flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h4 class="font-nav-cidade font-extrabold text-sm sm:text-base text-[#11241B] leading-snug">
+                    ${item.nome}
+                  </h4>
+                  ${item.tag ? `
+                    <span class="shrink-0 font-nav-cidade text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-md bg-[#F7C318] text-[#11241B] border border-[#11241B]">
+                      ${item.tag}
+                    </span>
+                  ` : ''}
+                </div>
+                <p class="text-xs sm:text-sm text-[#11241B]/85 leading-relaxed">
+                  ${item.desc}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-[#11241B]/15 space-y-1.5 text-xs text-[#11241B]">
+                ${item.local ? `
+                  <p class="flex items-start gap-2 leading-snug">
+                    <span class="font-extrabold text-[#113524] shrink-0">Local:</span>
+                    <span class="text-[#11241B]/85">${item.local}</span>
+                  </p>
+                ` : ''}
+                ${item.horario ? `
+                  <p class="flex items-start gap-2 leading-snug">
+                    <span class="font-extrabold text-[#113524] shrink-0">Funcionamento:</span>
+                    <span class="text-[#11241B]/85">${item.horario}</span>
+                  </p>
+                ` : ''}
+                ${item.telefone ? `
+                  <p class="flex items-start gap-2 leading-snug">
+                    <span class="font-extrabold text-[#113524] shrink-0">Telefone:</span>
+                    ${telHref
+                      ? `<a href="${telHref}" class="font-bold text-[#1D3494] hover:text-[#F25C05] underline">${item.telefone}</a>`
+                      : `<span class="font-bold">${item.telefone}</span>`
+                    }
+                  </p>
+                ` : ''}
+                ${item.extra ? `
+                  <p class="text-[11px] font-medium text-[#113524]/80 pt-0.5 leading-snug">
+                    ${item.extra}
+                  </p>
+                ` : ''}
+              </div>
+            </article>
+          `;
+        };
+
+        // Se o município possui seções estruturadas (como Pontal do Paraná), renderiza cada bloco no padrão "Onde Dormir"
+        const secoes = c.secoesGuias || [
+          {
+            badge: "Guias & Anfitriões",
+            titulo: `Guias Credenciados e Anfitriões Locais em ${c.nome}`,
+            subtitulo: `Conecte-se com condutores ambientais, barqueiros e anfitriões comunitários de ${c.nome}.`,
+            itens: (c.guias || []).map(g => ({
+              nome: g.nome,
+              tag: "Receptivo Local",
+              desc: g.especialidade,
+              local: g.contato,
+              extra: g.idiomas ? `Idiomas: ${g.idiomas}` : ""
+            }))
+          }
+        ];
+
+        tabContentContainerEl.innerHTML = `
+          <div class="space-y-6 sm:space-y-8">
+            ${secoes.map(secao => `
+              <div class="bg-[#EAE1CE] rounded-3xl p-5 sm:p-7 border-2 border-[#11241B] sombra-gravura-clara">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+                  <div>
+                    <span class="inline-block font-nav-cidade text-[11px] font-extrabold uppercase tracking-wider bg-[#113524] text-[#F7F2E7] px-3 py-1 rounded-full mb-2.5">
+                      ${secao.badge}
+                    </span>
+                    <h2 class="font-organica text-xl sm:text-2xl font-extrabold text-[#11241B] leading-tight">
+                      ${secao.titulo}
+                    </h2>
+                    ${secao.subtitulo ? `
+                      <p class="text-xs sm:text-sm text-[#11241B]/80 mt-1 max-w-2xl leading-relaxed">
+                        ${secao.subtitulo}
+                      </p>
+                    ` : ''}
+                  </div>
+                  ${secao.linkOficial ? `
+                    <a
+                      href="${secao.linkOficial}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F7F2E7] hover:bg-[#F7C318] text-[#11241B] border-2 border-[#11241B] font-nav-cidade text-xs font-extrabold transition-colors shrink-0"
+                    >
+                      ${secao.linkLabel || 'Ver no portal oficial ↗'}
+                    </a>
+                  ` : ''}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  ${secao.itens.map(renderCardServico).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (abaAtual === 'ajuda') {
+        tabContentContainerEl.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+            <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-8 border-2 border-[#11241B] sombra-gravura-clara">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="w-10 h-10 rounded-xl bg-[#E62E2D] text-[#F7F2E7] border-2 border-[#11241B] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                  </svg>
+                </span>
+                <h2 class="font-nav-cidade text-lg sm:text-xl font-extrabold text-[#11241B]">Saúde, Turismo &amp; Emergência</h2>
+              </div>
+              <div class="space-y-3">
+                ${c.ajuda.emergencia.map(item => `
+                  <div class="p-4 rounded-2xl bg-[#F7F2E7] border-2 border-[#11241B]">
+                    <h3 class="font-nav-cidade font-extrabold text-[#11241B] text-sm">${item.servico}</h3>
+                    <p class="text-xs sm:text-sm text-[#11241B]/80 mt-1 leading-relaxed">${item.detalhe}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-8 border-2 border-[#11241B] sombra-gravura-clara">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="w-10 h-10 rounded-xl bg-[#B8D935] text-[#11241B] border-2 border-[#11241B] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                </span>
+                <h2 class="font-nav-cidade text-lg sm:text-xl font-extrabold text-[#11241B]">Dicas Práticas ao Visitante</h2>
+              </div>
+              <ul class="space-y-3">
+                ${c.ajuda.dicas.map(dica => `
+                  <li class="flex items-start gap-3 p-4 rounded-2xl bg-[#EAE1CE]/65 border-2 border-[#11241B] text-sm text-[#11241B] leading-relaxed">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#F25C05] border border-[#11241B] mt-1.5 shrink-0"></span>
+                    <span>${dica}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function voltarAoMapa() {
+      cidadeAtual = null;
+      atualizarVideoFlutuante(null);
+
+      try {
+        if (!window.location.protocol.startsWith('blob') && window.location.origin !== 'null') {
+          history.replaceState(null, '', '#');
+        }
+      } catch (e) {}
+
+      viewCidadeEl.classList.add('hidden');
+      viewMapaEl.classList.remove('hidden');
+      btnHeaderVoltar.classList.add('hidden');
+      btnHeaderVoltar.classList.remove('inline-flex');
+
+      selecionarDestaqueMapa(destaqueAtualId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       INICIALIZAÇÃO
+    ========================================================================= */
+    renderizarListaInicial();
+    selecionarDestaqueMapa(destaqueAtualId);
+    iniciarCicloAutomatico();
+
+    if (window.location.hash) {
+      const slugInicial = window.location.hash.replace('#', '');
+      if (MUNICIPIOS.some(m => m.slug === slugInicial)) {
+        pararCicloAutomatico();
+        abrirCidade(slugInicial);
+      }
+    }
+  </script>
+</body>
+</html>

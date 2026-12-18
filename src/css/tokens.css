@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Design Tokens — Paleta Orgânica da Mata Atlântica, Tipografia e Sombras
+   ========================================================================== */
+
+:root {
+  /* Paleta principal */
+  --color-forest: #113524;
+  --color-forest-dark: #0b2217;
+  --color-forest-card: #194832;
+  --color-forest-map: #1b5e3a;
+
+  --color-cream: #f7f2e7;
+  --color-cream-dark: #eae1ce;
+  --color-cream-item: #efe8d8;
+
+  --color-ink: #11241b;
+  --color-terracotta: #f25c05;
+  --color-ochre: #f7c318;
+  --color-lime: #b8d935;
+  --color-cobalt: #1d3494;
+  --color-coral: #e62e2d;
+  --color-coral-ui: #c81e1d;
+  --color-wine: #59162b;
+  --color-white: #ffffff;
+
+  /* Tipografia */
+  --font-editorial: 'Fraunces', Georgia, serif;
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-nav: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Sombras sólidas estilo gravura (sem blur) */
+  --shadow-gravura: 4px 4px 0px var(--color-forest-dark);
+  --shadow-gravura-ink: 4px 4px 0px var(--color-ink);
+  --shadow-gravura-terracotta: 3px 3px 0px var(--color-terracotta);
+
+  /* Raios e transições */
+  --radius-card: 1.5rem;
+  --radius-control: 0.75rem;
+  --transition-fast: 150ms ease;
+  --transition-base: 220ms ease;
+}

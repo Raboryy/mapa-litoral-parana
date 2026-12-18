@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Litoral do Paraná — Mapa Interativo</title>
+    <meta
+      name="description"
+      content="Portal turístico interativo e guia territorial dos 7 municípios do Litoral do Paraná: Paranaguá, Guaratuba, Matinhos, Pontal do Paraná, Morretes, Antonina e Guaraqueçaba."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Fraunces, Plus Jakarta Sans, Space Grotesk e Syne -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body class="min-h-screen flex flex-col bg-forest text-ink selection:bg-ochre selection:text-ink">
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <div
+      id="route-announcer"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      class="sr-only"
+    ></div>
+
+    <!-- Cabeçalho Principal -->
+    <header
+      id="main-header"
+      class="bg-forest/95 backdrop-blur-md border-b-2 border-cream/15 sticky top-0 z-40"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3"
+      >
+        <a href="/" class="flex items-center gap-2.5 text-left group">
+          <span
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-ink bg-ochre border-2 border-ink shrink-0 transition-transform group-hover:scale-105"
+            aria-hidden="true"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"
+              />
+            </svg>
+          </span>
+          <span class="min-w-0">
+            <span
+              class="font-display font-extrabold text-cream text-sm sm:text-base tracking-tight block leading-tight truncate"
+            >
+              Litoral do Paraná
+            </span>
+            <span class="text-[11px] sm:text-xs text-lime font-medium block truncate">
+              Mata Atlântica, Baías &amp; Cultura Caiçara
+            </span>
+          </span>
+        </a>
+
+        <a
+          id="btn-header-voltar"
+          href="/"
+          class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-nav-clean font-extrabold text-ink bg-ochre hover:bg-lime border-2 border-ink shadow-gravura-ink transition-all shrink-0"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            ></path>
+          </svg>
+          <span>Mapa</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal Dinâmico / Pré-renderizado -->
+    <main id="conteudo-principal" tabindex="-1" class="flex-1 flex flex-col">
+      <div class="flex-1 flex items-center justify-center p-8 text-cream">
+        <p class="font-nav-clean text-sm font-bold">Carregando o mapa do Litoral do Paraná…</p>
+      </div>
+    </main>
+
+    <!-- Rodapé com Créditos "Criado por: Cataia Studio" (SVG inline sem 404/onerror) -->
+    <footer
+      class="bg-forest-dark border-t-4 border-ink text-cream py-8 px-4 sm:px-6 lg:px-8 mt-auto"
+    >
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="text-center sm:text-left">
+          <p class="font-display font-extrabold text-sm tracking-tight text-cream">
+            Litoral do Paraná — Mapa Interativo
+          </p>
+          <p class="text-xs text-cream-dark/80 mt-1">
+            Os 7 municípios da Mata Atlântica, serra e mar paranaense.
+          </p>
+        </div>
+
+        <div
+          class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-4 bg-cream text-ink px-5 py-3 rounded-2xl border-2 border-ink shadow-gravura"
+        >
+          <span
+            class="font-nav-clean text-xs font-extrabold uppercase tracking-wider text-forest whitespace-nowrap"
+          >
+            Criado por:
+          </span>
+
+          <svg
+            class="h-9 sm:h-11 w-auto select-none"
+            viewBox="0 0 676 120"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Cataia Studio"
+          >
+            <defs>
+              <mask id="cataia-kare-mask">
+                <rect width="676" height="120" fill="#ffffff" />
+                <path
+                  transform="translate(56,0)"
+                  d="M 38,40 C 22,43 19,58 28,67 C 31,70 35,71 39,71 L 51,71 L 51,75 L 39,75 C 30,75 25,82 26,91 C 27,99 32,104 39,107 C 26,106 16,96 16,73 C 16,51 26,40 38,40 Z"
+                  fill="#000000"
+                />
+                <g transform="translate(111,0)">
+                  <path
+                    d="M -1,66 C 14,66 25,60 25,51 C 25,45 21,42 17,40 C 26,41 33,47 33,56 C 33,63 29,67 21,69 L -1,69 Z"
+                    fill="#000000"
+                  />
+                  <path
+                    d="M 32,71 C 24,72 19,80 20,90 C 21,98 25,103 30,103 C 34,103 36,100 35,96 C 34,93 31,92 31,87 C 31,81 32,75 32,71 Z"
+                    fill="#000000"
+                  />
+                </g>
+                <path
+                  transform="translate(166,0)"
+                  d="M 11,40 C 21,41 26,48 26,55 C 26,62 20,67 11,67 L 11,64 C 17,62 19,57 19,52 C 19,46 16,42 11,40 Z"
+                  fill="#000000"
+                />
+                <g transform="translate(213,0)">
+                  <path
+                    d="M -1,66 C 14,66 25,60 25,51 C 25,45 21,42 17,40 C 26,41 33,47 33,56 C 33,63 29,67 21,69 L -1,69 Z"
+                    fill="#000000"
+                  />
+                  <path
+                    d="M 32,71 C 24,72 19,80 20,90 C 21,98 25,103 30,103 C 34,103 36,100 35,96 C 34,93 31,92 31,87 C 31,81 32,75 32,71 Z"
+                    fill="#000000"
+                  />
+                </g>
+                <g transform="translate(297,0)">
+                  <path
+                    d="M -1,66 C 14,66 25,60 25,51 C 25,45 21,42 17,40 C 26,41 33,47 33,56 C 33,63 29,67 21,69 L -1,69 Z"
+                    fill="#000000"
+                  />
+                  <path
+                    d="M 32,71 C 24,72 19,80 20,90 C 21,98 25,103 30,103 C 34,103 36,100 35,96 C 34,93 31,92 31,87 C 31,81 32,75 32,71 Z"
+                    fill="#000000"
+                  />
+                </g>
+                <path
+                  transform="translate(353,0)"
+                  d="M 37,39 C 29,44 28,54 32,63 C 37,74 37,86 32,96 C 27,103 20,106 14,107 C 21,101 25,95 26,86 C 27,77 24,70 21,62 C 18,53 22,43 37,39 Z"
+                  fill="#000000"
+                />
+                <path
+                  transform="translate(408,0)"
+                  d="M 11,40 C 21,41 26,48 26,55 C 26,62 20,67 11,67 L 11,64 C 17,62 19,57 19,52 C 19,46 16,42 11,40 Z"
+                  fill="#000000"
+                />
+                <g transform="translate(515,0)">
+                  <path d="M 22,41 C 31,42 36,51 36,62 C 36,73 31,81 22,82 Z" fill="#000000" />
+                  <path d="M 22,88 L 25,109 L 19,109 Z" fill="#000000" />
+                </g>
+                <path
+                  transform="translate(602,0)"
+                  d="M 26,41 L 26,68 C 28,67 31,67 34,69 C 39,72 39,79 34,83 C 29,87 21,85 16,78 C 12,71 12,59 16,51 C 19,45 22,42 26,41 Z"
+                  fill="#000000"
+                />
+              </mask>
+            </defs>
+
+            <path d="M 52,58 C 44,41 44,24 47,10 C 61,19 72,33 76,50 Z" fill="#324A37" />
+            <g mask="url(#cataia-kare-mask)">
+              <g fill="#D4AF7E">
+                <path
+                  transform="translate(56,0)"
+                  d="M 50,38 L 30,38 C 10,38 0,53 0,73 C 0,93 10,108 30,108 L 50,108 L 50,77 L 35,77 C 29,77 27,75 27,72 C 27,69 29,67 35,67 L 50,67 Z"
+                />
+                <path
+                  transform="translate(111,0)"
+                  d="M 3,38 L 27,38 C 42,38 50,48 50,64 L 50,108 L 22,108 C 7,108 0,98 0,87 C 0,74 9,67 25,67 L 32,67 L 32,63 L 3,66 Z"
+                />
+                <path
+                  transform="translate(166,0)"
+                  d="M 0,38 L 44,38 L 44,66 L 33,66 L 33,108 L 11,108 L 11,66 L 0,66 Z"
+                />
+                <path
+                  transform="translate(213,0)"
+                  d="M 3,38 L 27,38 C 42,38 50,48 50,64 L 50,108 L 22,108 C 7,108 0,98 0,87 C 0,74 9,67 25,67 L 32,67 L 32,63 L 3,66 Z"
+                />
+                <rect x="268" y="38" width="24" height="70" />
+                <path
+                  transform="translate(297,0)"
+                  d="M 3,38 L 27,38 C 42,38 50,48 50,64 L 50,108 L 22,108 C 7,108 0,98 0,87 C 0,74 9,67 25,67 L 32,67 L 32,63 L 3,66 Z"
+                />
+              </g>
+              <g fill="#3F6C45">
+                <path
+                  transform="translate(353,0)"
+                  d="M 22,38 L 50,38 L 50,66 L 37,66 C 45,71 50,78 50,88 C 50,101 41,108 26,108 L 0,108 L 0,79 L 15,79 C 7,74 0,67 0,56 C 0,45 9,38 22,38 Z"
+                />
+                <path
+                  transform="translate(408,0)"
+                  d="M 0,38 L 44,38 L 44,66 L 33,66 L 33,108 L 11,108 L 11,66 L 0,66 Z"
+                />
+                <path
+                  transform="translate(457,0)"
+                  d="M 0,38 L 20,38 L 20,74 C 20,81 23,84 26,84 C 29,84 32,81 32,74 L 32,38 L 52,38 L 52,108 L 38,108 L 38,94 C 36,102 31,108 21,108 C 9,108 0,101 0,82 Z"
+                />
+                <path
+                  transform="translate(515,0)"
+                  d="M 0,38 L 24,38 C 43,38 52,53 52,73 C 52,93 43,108 24,108 L 0,108 Z"
+                />
+                <rect x="573" y="38" width="24" height="70" />
+                <ellipse cx="632" cy="73" rx="30" ry="35" />
+              </g>
+            </g>
+            <path d="M 76,82 C 50,86 30,72 18,36 C 44,34 65,47 76,82 Z" fill="#3F6C45" />
+          </svg>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

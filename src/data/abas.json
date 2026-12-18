@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "historia",
+    "label": "História",
+    "tituloSeo": "História e Origens",
+    "descricaoSeo": "Origens, formação territorial e linha do tempo histórica",
+    "icone": "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+  },
+  {
+    "slug": "gastronomia",
+    "label": "O que Comer",
+    "tituloSeo": "Gastronomia e Sabores Típicos",
+    "descricaoSeo": "Pratos tradicionais, culinária caiçara, bares e restaurantes",
+    "icone": "M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z"
+  },
+  {
+    "slug": "roteiros",
+    "label": "O que Fazer",
+    "tituloSeo": "O que Fazer, Roteiros e Eventos",
+    "descricaoSeo": "Praias, trilhas, patrimônio, ecoturismo e calendário de eventos",
+    "icone": "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+  },
+  {
+    "slug": "guias",
+    "label": "Guias e Anfitriões",
+    "tituloSeo": "Guias, Passeios, Marinas e Hospedagem",
+    "descricaoSeo": "Condutores credenciados, passeios náuticos, marinas e onde dormir",
+    "icone": "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+  },
+  {
+    "slug": "ajuda",
+    "label": "Informações e Ajuda",
+    "tituloSeo": "Informações Úteis, Saúde e Emergência",
+    "descricaoSeo": "Telefones úteis, atendimento de emergência e dicas práticas ao visitante",
+    "icone": "M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+  }
+]

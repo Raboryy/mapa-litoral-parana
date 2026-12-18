@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Ponto de entrada CSS — Tailwind CSS v3.4.x (padrão oficial com @import)
+   Usa @import "tailwindcss/*" para evitar conflito de ordem no postcss-import.
+   ========================================================================== */
+
+@import './tokens.css';
+@import 'tailwindcss/base';
+@import './base.css';
+@import 'tailwindcss/components';
+@import './components.css';
+@import 'tailwindcss/utilities';

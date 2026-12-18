@@ -1,0 +1,104 @@
+{
+  "slug": "antonina",
+  "historia": {
+    "resumo": "Elevada à vila em 1797 sob o nome de Antonina em homenagem ao príncipe Dom Antônio, a cidade viveu seu apogeu econômico no final do século XIX e início do século XX como quarto maior porto exportador do Brasil, escoando erva-mate e madeira pelos trapiches da baía.",
+    "marcos": [
+      {
+        "ano": "1715",
+        "titulo": "Capela de Nossa Senhora do Pilar",
+        "desc": "Marco inicial da povoação no alto do morro com vista para toda a baía."
+      },
+      {
+        "ano": "1797",
+        "titulo": "Elevação à Vila de Antonina",
+        "desc": "Reconhecimento administrativo e expansão portuária."
+      },
+      {
+        "ano": "2012",
+        "titulo": "Tombamento pelo IPHAN",
+        "desc": "Reconhecimento nacional do conjunto arquitetônico e paisagístico do centro histórico."
+      }
+    ]
+  },
+  "gastronomia": {
+    "pratos": [
+      {
+        "prato": "Bala de Banana de Antonina",
+        "onde": "Fábricas tradicionais no Centro",
+        "desc": "Ícone doce do Paraná, feita com receita centenária e ingredientes naturais."
+      },
+      {
+        "prato": "Barreado e Frutos do Mar na Baía",
+        "onde": "Restaurantes da Ponta da Pita e Praça Coronel Macedo",
+        "desc": "Culinária típica com vista para os morros que cercam a baía."
+      },
+      {
+        "prato": "Caranguejo na Temporada de Verão",
+        "onde": "Petiscarias à beira da baía",
+        "desc": "Servido inteiro com vinagrete e pirão durante o período permitido."
+      }
+    ],
+    "diretorio": []
+  },
+  "roteiros": {
+    "atracoes": [
+      {
+        "titulo": "Ponta da Pita",
+        "tipo": "Paisagem",
+        "desc": "Formação rochosa que avança sobre a Baía de Antonina, perfeita para contemplar o pôr do sol."
+      },
+      {
+        "titulo": "Centro Histórico & Ruínas do Armazém Macedo",
+        "tipo": "Cultura",
+        "desc": "Caminhada pelas ruas de paralelepípedos, casarões imperiais e espaço cultural restaurado."
+      },
+      {
+        "titulo": "Reserva Natural Guaricica (SPVS)",
+        "tipo": "Natureza",
+        "desc": "Trilhas guiadas em área de restauração florestal da Mata Atlântica e observação de aves."
+      }
+    ],
+    "eventos": []
+  },
+  "guias": {
+    "secoes": [
+      {
+        "badge": "Guias & Anfitriões",
+        "titulo": "Guias Credenciados e Anfitriões Locais em Antonina",
+        "subtitulo": "Conecte-se com guias culturais, monitores ambientais e anfitriões comunitários de Antonina.",
+        "itens": [
+          {
+            "nome": "Guias Culturais do Centro Histórico",
+            "tag": "Cultura & Patrimônio",
+            "desc": "Roteiros arquitetônicos, história do mate e carnaval tradicional",
+            "local": "Praça Coronel Macedo — Centro",
+            "extra": "Idiomas: Português"
+          },
+          {
+            "nome": "Monitores Ambientais da Reserva Guaricica",
+            "tag": "Birdwatching & Trilhas",
+            "desc": "Birdwatching (observação de aves) e trilhas ecológicas",
+            "local": "Estrada do Bairro Alto — Cacatu",
+            "extra": "Idiomas: Português e Inglês"
+          }
+        ]
+      }
+    ]
+  },
+  "ajuda": {
+    "emergencia": [
+      {
+        "servico": "Hospital Municipal Dr. Sílvio Bittencourt Linhares",
+        "detalhe": "Rua Dr. Carlos Gomes da Costa • Atendimento 24h"
+      },
+      {
+        "servico": "Polícia Militar / Defesa Civil",
+        "detalhe": "PM: 190 | Defesa Civil: 199"
+      }
+    ],
+    "dicas": [
+      "Em julho, Antonina sedia o tradicional Festival de Inverno da UFPR, com oficinas e shows gratuitos.",
+      "Combine a visita a Antonina com Morretes no mesmo dia: as duas cidades ficam a apenas 15 km de distância."
+    ]
+  }
+}
